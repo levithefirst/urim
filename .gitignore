@@ -63,3 +63,16 @@ e2e/playwright-report/
 # Coverage / build artifacts
 coverage/
 .cache/
+
+# Extra secret guards (Urim)
+*.mnemonic
+*mnemonic*.txt
+*.seed
+relay-key*
+keys/
+gnokey-home/
+.gnohome/
+secrets/
+
+# Generated recordings kept out unless copied to docs/media
+e2e/recordings/

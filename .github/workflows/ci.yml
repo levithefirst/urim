@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GNO_VERSION: v1.8.0
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --redact --no-banner --exit-code 1 .
+
+  gno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install gno toolchain (official installer)
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --version "$GNO_VERSION"
+          echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+      - run: gno version
+      - name: gno lint
+        run: make lint-gno
+      - name: gno test (unit tests + filetests)
+        run: make test-gno
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: gno
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            e2e/package-lock.json
+      - name: install gno toolchain (official installer)
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --version "$GNO_VERSION"
+          echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+      - run: cd web && npm ci
+      - run: cd e2e && npm ci && npx playwright install --with-deps chromium
+      - name: build web app
+        run: cd web && npm run build
+        env:
+          ONYX_RPC: http://127.0.0.1:26657
+          CHAIN_ID: dev
+      - name: playwright (6 friends + attacks)
+        run: cd e2e && E2E_START=1 npx playwright test --trace off
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7

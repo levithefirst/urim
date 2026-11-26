@@ -1,0 +1,23 @@
+{
+  "name": "urim",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "containerEnv": {
+    "GNO_VERSION": "v1.8.0",
+    "ONYX_RPC": "http://localhost:26657",
+    "CHAIN_ID": "dev"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.gno/bin"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [3000, 8888, 26657],
+  "portsAttributes": {
+    "3000": { "label": "Urim web app", "onAutoForward": "openPreview" },
+    "8888": { "label": "gnoweb (gnodev)" },
+    "26657": { "label": "gno RPC (gnodev)" }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" }
+}
