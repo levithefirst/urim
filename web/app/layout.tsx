@@ -9,8 +9,25 @@ export function generateMetadata(): Metadata {
     title: "Urim: Secret Santa nobody can peek at",
     description: "Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom.",
     applicationName: "Urim",
-    openGraph: { siteName: "Urim", type: "website" },
-    icons: { icon: "/icon.svg" },
+    manifest: "/site.webmanifest",
+    openGraph: {
+      siteName: "Urim",
+      type: "website",
+      images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "Urim: Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom." }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/brand/og.png"],
+    },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "16x16 32x32" },
+        { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+        { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
   };
 }
 

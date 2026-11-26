@@ -68,13 +68,24 @@ export function Header() {
   );
 }
 
-// A placeholder mark until the logo lands at web/public/brand/.
+// Official mark: flap uses --accent, pouch uses --text (ink in light, paper in dark).
+// The crease and lot are holes, so the page background shows through.
 export function Mark() {
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="4" y="9" width="24" height="18" rx="4" className="fill-accent" />
-      <path d="M4 15h24M16 9v18" className="stroke-on-accent" strokeWidth="2.5" />
-      <path d="M16 9c-3-5-8-4-7-1s7 1 7 1c0 0 6 2 7-1s-4-4-7 1" fill="none" className="stroke-accent" strokeWidth="2.5" />
+    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <clipPath id="urim-logo-card">
+          <rect x="0" y="0" width="100" height="100" rx="16.6033" ry="16.6033" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#urim-logo-card)">
+        <polygon fill="var(--accent)" points="-20,-20 120,-20 120.000,22.656 -20.000,70.157" />
+        <path
+          fill="var(--text)"
+          fillRule="evenodd"
+          d="M-20 120 L120 120 L120.000 29.375 L-20.000 76.875 Z M74.075 48.720 A21.005 21.005 0 0 1 36.083 61.610 L74.075 48.720 Z"
+        />
+      </g>
     </svg>
   );
 }

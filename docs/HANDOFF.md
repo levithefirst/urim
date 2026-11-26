@@ -171,8 +171,9 @@ a local gnodev chain, not Onyx.
 
 ## 6. Other placeholders for Grok Bot
 
-- Logo: put files in `web/public/brand/` (`logo.svg`, `icon-512.png`), then the app's `Mark` component and
-  `public/icon.svg` can be swapped to it.
+- Logo: done. Assets live in `web/public/brand/` (and favicon / apple-touch / PWA icons where Next.js expects
+  them under `web/public/` and `web/app/`). The header `Mark`, `icon.svg`, metadata icons, manifest and OG
+  cards are already wired. Do not change repository visibility; it stays private until submit day.
 - Demo video URL, live links, tx hashes and usage numbers: the `<...>` placeholders in `README.md`.
 - Usage numbers come from the public counter:
   `gnokey query vm/qeval --data "gno.land/r/$ADDR/urim/v1.Stats()" -remote "$RPC"`.
