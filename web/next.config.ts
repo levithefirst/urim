@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Put <title>/OG tags in the initial <head> for every client, so link
+  // previews and audits always see them (Next streams them otherwise).
+  htmlLimitedBots: /.*/,
   serverExternalPackages: ["@gnolang/gno-js-client", "@gnolang/tm2-js-client"],
   async headers() {
     return [

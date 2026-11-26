@@ -96,3 +96,20 @@ Verified: `gno test ./...` green (p/hat, r/urim, r/rolecall). Playwright: 4 of 4
 gnodev v1.8.0 + `next start` (the 6-person draw revealed in 12.3 s). The v1 commands deployed all three
 packages under a fresh address namespace on gnodev, and `make draw6` with `URIM_REALM_PATH` pointed at that
 deployed `urim/v1` completed a 6-person draw and rejected a replay.
+
+## 2026-11-26 — E. README and demo readiness
+
+Landed: `README.md` (product line, GIF, video placeholder, live-link / tx-hash / usage placeholders, why you
+can trust it, the 8 steps, honest limits, difference from ZKretSanta, what the relay can and cannot do,
+Codespaces + gnodev in 3 commands, tests, configuration, MIT), `docs/DEMO.md` (engineering readiness
+checklist), `docs/media/draw-6-phones.gif` (about 58 s, recorded from the real app: six 360 px phones on
+gnodev, four light and two dark, ending on six different names in one circle), `web/lib/protocol.test.ts`
+(TypeScript protocol: pinned message bytes shared with the Gno test, signatures, onions, slips, simulated
+draws of 3 to 12 people) run in CI, dev/test env toggles documented in `.env.example`, PROTOCOL note on
+how gnoweb v1.8 uses (or does not use) realm page metadata.
+
+Verified: Lighthouse 12.8 mobile against `next start`: home 94 performance / 100 accessibility / 100 best
+practices / 100 SEO; draw page 98 / 100 / 100 / 100 after putting metadata in the initial head
+(`htmlLimitedBots`) and fixing the theme button's accessible name. `npm test` 5/5. No colours outside the
+tokens (hex appears only as token values in the OG image and the theme-color meta, where CSS variables
+cannot be read).

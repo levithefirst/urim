@@ -91,7 +91,10 @@ Keys and boxes are libsodium: Ed25519 (`crypto_sign`), X25519 sealed boxes (`cry
    Nothing secret. `Render("")` lists open draws. `Render("<id>")` (the gnoweb URL `…/urim:<id>`)
    shows title, budget note, exchange date, names joined, phase, turns done, slot fingerprints,
    checks passed, and `<gno-button>` links "Join on your phone" and "View in app". The page opens
-   with an `#` title and a one-line summary, which gnoweb uses as page metadata for link previews.
+   with an `#` title and a summary paragraph of 40+ characters, the shape gnoweb (v1.8) lifts into
+   `<title>` and the meta description. gnoweb only does that for official and operator pages; any other
+   realm's page is titled by its path, so the rich link preview people see in WhatsApp comes from the
+   web app's own OG tags (`/d/<id>`), not from gnoweb.
 
 Size limits: at most 30 people, at most 1 KB per blob, names at most 40 bytes.
 

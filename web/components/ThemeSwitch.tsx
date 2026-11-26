@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 type Choice = "system" | "light" | "dark";
 const next: Record<Choice, Choice> = { system: "light", light: "dark", dark: "system" };
-const label: Record<Choice, string> = { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" };
+const text: Record<Choice, string> = { system: "Auto", light: "Light", dark: "Dark" };
 
 export function ThemeSwitch() {
   const [choice, setChoice] = useState<Choice>("system");
@@ -22,8 +22,8 @@ export function ThemeSwitch() {
     else document.documentElement.dataset.theme = c;
   }
   return (
-    <button onClick={cycle} className="min-h-11 rounded-xl border border-border-subtle px-3 text-sm text-text-2 hover:bg-surface-2" aria-label={label[choice]}>
-      {choice === "system" ? "Auto" : choice === "light" ? "Light" : "Dark"}
+    <button onClick={cycle} className="min-h-11 rounded-xl border border-border-subtle px-3 text-sm text-text-2 hover:bg-surface-2" aria-label={`${text[choice]} theme`}>
+      {text[choice]}
     </button>
   );
 }
