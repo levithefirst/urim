@@ -20,12 +20,12 @@ Official demo video: `<DEMO_VIDEO_URL>`
 
 | What | Link |
 |---|---|
-| Web app | `<APP_URL>` |
+| Web app | https://urim-mu.vercel.app |
 | Realm `r/urim` on gnoweb (open draws + public counter) | `<GNOWEB_URIM_URL>` |
 | A finished draw on gnoweb | `<GNOWEB_DRAW_URL>` |
-| Package `p/hat` | `<GNOWEB_HAT_URL>` |
+| Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Example realm `r/rolecall` (imports `p/hat`) | `<GNOWEB_ROLECALL_URL>` |
-| Deploy tx hashes (Onyx, `onyx-1`) | `p/hat <TX_HAT>` · `r/urim <TX_URIM>` · `r/rolecall <TX_ROLECALL>` |
+| Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim <TX_URIM>` · `r/rolecall <TX_ROLECALL>` |
 | Usage so far (from the realm's counter) | `<DRAWS_COMPLETED>` draws completed · `<PEOPLE>` people · `<VOIDED>` voided |
 
 ## Why you can trust it
