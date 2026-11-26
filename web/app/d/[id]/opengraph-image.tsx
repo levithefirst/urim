@@ -1,4 +1,6 @@
 // The share card: "Urim: Secret Santa for Office Crew. 6 joined. Nobody can peek."
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { drawState } from "@/lib/chain";
 
@@ -12,13 +14,14 @@ const T = { bg: "#FCF9FB", surface: "#FFFFFF", text: "#1A1417", text2: "#5D5559"
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const st = await drawState(Number((await params).id)).catch(() => null);
+  const logoSrc = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/brand/logo.png"))).toString("base64")}`;
   const group = st?.title ?? "your group";
   const joined = st ? `${st.people.length} joined.` : "";
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: T.bg, padding: 72, fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 16, background: T.accent, display: "flex" }} />
+          <img src={logoSrc} width={64} height={64} alt="" />
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: T.text }}>Urim</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
