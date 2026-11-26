@@ -25,8 +25,9 @@ item was checked. Filming and the official video are Grok Bot's job (see `docs/H
   CI: the Actions tab, workflow `ci`.
 - [x] **The README "run it yourself" path works in Codespaces.** `make chain`, `make web`, `make draw6`,
   verified in this container with the same scripts (see `docs/LOG.md`).
-- [x] **Placeholders exist** for live Onyx links, tx hashes and usage numbers (README "Live links"), the
-  logo (`web/public/brand/`), and the official video URL (`<DEMO_VIDEO_URL>` in the README).
+- [x] **Placeholders exist** for live Onyx links, tx hashes and usage numbers (README "Live links") and the official video URL (`<DEMO_VIDEO_URL>` in the README).
 - [x] **A short silent GIF of the happy path is in the README.**
 
 Fallback if Onyx approval is pending on 16 Dec: `docs/HANDOFF.md` section 5.
+
+The logo landed in `web/public/brand/` (Grok Bot, merged 26 Nov) and is used by the header, icons and share card.
