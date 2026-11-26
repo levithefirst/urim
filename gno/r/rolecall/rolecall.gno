@@ -1,8 +1,8 @@
 // Package rolecall deals secret Werewolf / Mafia roles with p/hat: one
-// werewolf, one seer, everyone else a villager. Each player's phone gets an
-// anonymous slot through one shuffle round; roles go to circle positions,
-// so a player knows their own role and nobody knows anyone else's.
-// Players use their own wallets: a role deal needs no relay.
+// werewolf, one seer, everyone else a villager. Each phone gets an anonymous
+// slot through one shuffle round, and roles go to circle positions, so a
+// player knows their own role and nobody knows anyone else's. Players call
+// with their own wallets, so the caller's address is their identity.
 package rolecall
 
 import (
@@ -24,25 +24,20 @@ type game struct {
 	hat     *hat.Hat
 }
 
-var (
-	games avl.Tree // id -> *game
-	last  int
-)
+var games avl.Tree // id -> *game
 
-// New opens a game; the caller hosts it and is the only one who can lock it.
+// New opens a game; the caller hosts it and alone can lock it.
 func New(cur realm) int {
-	last++
+	id := games.Size() + 1
 	h := hat.New(hat.Options{Rounds: 1, Step: 10 * time.Minute, JoinWindow: 24 * time.Hour}, time.Now())
-	games.Set(strconv.Itoa(last), &game{host: cur.Previous().Address(), hat: h})
-	return last
+	games.Set(strconv.Itoa(id), &game{host: cur.Previous().Address(), hat: h})
+	return id
 }
 
 func Join(cur realm, id int, boxPub, commit string) {
 	g := get(id)
-	for _, p := range g.players {
-		if p == cur.Previous().Address() {
-			panic("rolecall: already joined")
-		}
+	if g.seat(cur) >= 0 {
+		panic("rolecall: already joined")
 	}
 	_, err := g.hat.Add(unhex(boxPub), unhex(commit), time.Now())
 	check(err)
@@ -59,35 +54,46 @@ func Lock(cur realm, id int) {
 
 func Ready(cur realm, id int, seed string) {
 	g := get(id)
-	roster := sha256.Sum256([]byte(strings.Join(addrs(g.players), ",")))
-	check(g.hat.Ready(g.seat(cur), unhex(seed), roster[:], time.Now()))
+	var roster []byte
+	for _, p := range g.players {
+		roster = append(roster, []byte(p.String())...)
+	}
+	sum := sha256.Sum256(roster)
+	check(g.hat.Ready(g.must(cur), unhex(seed), sum[:], time.Now()))
 }
 
 func Seal(cur realm, id int, onion string) {
 	g := get(id)
-	b, err := base64.StdEncoding.DecodeString(onion)
-	check(err)
-	check(g.hat.Seal(g.seat(cur), b, time.Now()))
+	check(g.hat.Seal(g.must(cur), unb64(onion), time.Now()))
 }
 
+// Mix takes one shuffle turn: comma-separated base64, one layer peeled.
 func Mix(cur realm, id int, items string) {
 	g := get(id)
 	var out [][]byte
 	for _, s := range strings.Split(items, ",") {
-		b, err := base64.StdEncoding.DecodeString(s)
-		check(err)
-		out = append(out, b)
+		out = append(out, unb64(s))
 	}
-	check(g.hat.Mix(g.seat(cur), out, time.Now()))
+	check(g.hat.Mix(g.must(cur), out, time.Now()))
 }
 
+// Next returns who must shuffle now, or "" when nobody is.
+func Next(id int) address {
+	g := get(id)
+	if e := g.hat.Expected(); e >= 0 {
+		return g.players[e]
+	}
+	return ""
+}
+
+// Confirm says the caller's phone found its slot; when all have, roles are dealt.
 func Confirm(cur realm, id int) {
 	g := get(id)
-	check(g.hat.Confirm(g.seat(cur), time.Now()))
+	check(g.hat.Confirm(g.must(cur), time.Now()))
 }
 
-// Role is the role dealt to circle position k: the realm's own seed-ordered
-// circle puts the werewolf first and the seer second.
+// Role is the role at circle position k. The circle order comes from the draw
+// seed, so neither the host nor the last shuffler chooses who is the werewolf.
 func Role(k int) string {
 	switch k {
 	case 0:
@@ -102,11 +108,12 @@ func Render(path string) string {
 	id, _ := strconv.Atoi(strings.TrimPrefix(path, ":"))
 	v := games.Get(strconv.Itoa(id))
 	if v == nil {
-		return "# Rolecall\n\nSecret Werewolf roles dealt with the Urim hat: nobody, not even the host, knows who is who.\n"
+		return "# Rolecall\n\nSecret Werewolf roles dealt with the Urim hat (p/hat): nobody, not even the host, knows who is who.\n"
 	}
 	h := v.(*game).hat
-	out := "# Rolecall game " + strconv.Itoa(id) + "\n\n" + strconv.Itoa(h.Size()) + " players. Phase: " + h.Phase().String() + "\n\n"
+	out := "# Rolecall game " + strconv.Itoa(id) + "\n\n" + strconv.Itoa(h.Size()) + " players · " + h.Phase().String() + "\n\n"
 	if h.Phase() == hat.Revealed {
+		out += "Find your slot fingerprint on your phone:\n\n"
 		for k, s := range h.Slots() {
 			out += "- `" + hat.Fingerprint(s) + "` " + Role(k) + "\n"
 		}
@@ -128,19 +135,24 @@ func (g *game) seat(cur realm) int {
 			return i
 		}
 	}
-	panic("rolecall: not in this game")
+	return -1
 }
 
-func addrs(list []address) []string {
-	out := make([]string, len(list))
-	for i, a := range list {
-		out[i] = a.String()
+func (g *game) must(cur realm) int {
+	if i := g.seat(cur); i >= 0 {
+		return i
 	}
-	return out
+	panic("rolecall: not in this game")
 }
 
 func unhex(s string) []byte {
 	b, err := hex.DecodeString(s)
+	check(err)
+	return b
+}
+
+func unb64(s string) []byte {
+	b, err := base64.StdEncoding.DecodeString(s)
 	check(err)
 	return b
 }

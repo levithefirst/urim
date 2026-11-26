@@ -70,3 +70,29 @@ Verified: `tsc --noEmit` clean, `next build` OK (home page 109 kB first load). A
 `next start`, a Playwright run with 6 browser contexts (no wallet) created, joined, drew and revealed in
 12.3 s; a tampering shuffler voided the draw on every phone and the one-tap restart worked (the e2e suite
 lands in D). Screenshots of home (light), a draw (dark) and the OG card checked by eye.
+
+## 2026-11-26 — D. End-to-end tests, rolecall, security doc, final deploy commands
+
+Landed:
+- `e2e/`: Playwright with 6 browser contexts (Pixel 7 profile) as 6 friends, no wallet. `draw.spec.ts`
+  asserts each person gets exactly one receiver, nobody gets themselves, every name is received once, it
+  is one single circle, every phone shows the checks, and no page or network response (API JSON, HTML,
+  the gnoweb page) contains anyone else's pairing; plus Hide / Show. `attacks.spec.ts`: a tampering
+  shuffler swaps a ticket and every phone shows the calm "called off" state, then one-tap restart brings all
+  six into a fresh draw; a shuffler posting a short hat is voided by the realm on the spot; the relay
+  rejects a replayed call (409), a forged signature (400) and a non-realm function (400).
+- CI: the gno toolchain now comes from the official installer with `--from-source` and Go 1.25.9, because
+  the release binaries look for the stdlibs at their build path (CI run 3 failed on exactly that). The
+  devcontainer does the same. CI runs on pushes to `main` and on PRs.
+- `gno/r/rolecall`: Werewolf roles (1 werewolf, 1 seer, villagers) through a one-round `p/hat`, players
+  identified by their own wallet address; filetests for a 5-player deal and for a guest trying to lock.
+- `docs/SECURITY.md`: threat model in plain words, honest limits, the relay's powers, what is public,
+  what lives only on the phone, and where each check is enforced.
+- HANDOFF: versioned paths (`.../hat/v0` now, `.../v1` final) because packages are immutable,
+  `scripts/set-namespace.sh <addr> <origin> <version>`, exact v0 and final `gnokey maketx addpkg` commands,
+  how to point Vercel at them, gnoweb URLs to record, and the gnodev fallback for 16 Dec.
+
+Verified: `gno test ./...` green (p/hat, r/urim, r/rolecall). Playwright: 4 of 4 passed locally against
+gnodev v1.8.0 + `next start` (the 6-person draw revealed in 12.3 s). The v1 commands deployed all three
+packages under a fresh address namespace on gnodev, and `make draw6` with `URIM_REALM_PATH` pointed at that
+deployed `urim/v1` completed a 6-person draw and rejected a replay.

@@ -2,7 +2,9 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,9 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: install gno toolchain (official installer)
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.9"
+          cache: false
+      - name: install gno toolchain (official installer, from source so the stdlibs are found)
         run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --version "$GNO_VERSION"
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --from-source --version "$GNO_VERSION"
           echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
       - run: gno version
       - name: gno lint
@@ -49,9 +55,13 @@ jobs:
           cache-dependency-path: |
             web/package-lock.json
             e2e/package-lock.json
-      - name: install gno toolchain (official installer)
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.9"
+          cache: false
+      - name: install gno toolchain (official installer, from source so the stdlibs are found)
         run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --version "$GNO_VERSION"
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh -s -- --from-source --version "$GNO_VERSION"
           echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
       - run: cd web && npm ci
       - run: cd e2e && npm ci && npx playwright install --with-deps chromium

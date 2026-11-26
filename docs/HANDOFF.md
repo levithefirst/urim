@@ -9,15 +9,15 @@ Each item says who, what, the exact commands, and which env var the web app read
 - Namespace: Onyx has no named namespaces, so packages go under the deployer's address:
   `gno.land/p/<DEPLOYER_ADDR>/hat`, `gno.land/r/<DEPLOYER_ADDR>/urim`, `gno.land/r/<DEPLOYER_ADDR>/rolecall`.
   The repo uses the gnodev test address `g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5` for local work.
-  `scripts/set-namespace.sh <DEPLOYER_ADDR>` rewrites it (run it in a throwaway checkout, do not commit).
+  `scripts/set-namespace.sh <DEPLOYER_ADDR> <APP_ORIGIN> <v0|v1>` writes a rewritten copy to a gitignored folder.
 
 ## Checklist
 
 - [ ] Deployer key created and funded (testnet faucet)
 - [ ] Relay key created and funded (testnet faucet)
 - [ ] Vercel env set
-- [ ] v0 deployed, tx hashes and date recorded
-- [ ] Final deployed, tx hashes and date recorded
+- [ ] v0 deployed (target Tue 8 Dec), tx hashes and date recorded
+- [ ] Final deployed (target Sat 12 Dec), tx hashes and date recorded
 - [ ] Vercel env pointed at final paths
 - [ ] gnoweb URLs recorded in README
 
@@ -50,37 +50,39 @@ gnokey query bank/balances/<ADDR> -remote https://rpc.onyx.testnets.gno.land:443
 ## 2. v0 deploy, to get into the approval queue early (target Tue 8 Dec)
 
 From a clean checkout of `main`. Replace `<DEPLOYER_ADDR>` with the deployer's g1 address and `<APP_ORIGIN>`
-with the Vercel production URL (scheme and host only, e.g. `https://urim.vercel.app`).
+with the Vercel production URL (scheme and host only, e.g. `https://urim.vercel.app`). Packages are immutable,
+so every deploy carries a version suffix: **v0** now, **v1** for the final.
 
 ```sh
 export ADDR=<DEPLOYER_ADDR>
 export ORIGIN=<APP_ORIGIN>
 export RPC=https://rpc.onyx.testnets.gno.land:443
-scripts/set-namespace.sh "$ADDR" "$ORIGIN" deploy     # writes ./deploy (gitignored); the repo is untouched
+scripts/set-namespace.sh "$ADDR" "$ORIGIN" v0 deploy-v0    # writes ./deploy-v0 (gitignored); the repo is untouched
 
-gnokey maketx addpkg -pkgpath "gno.land/p/$ADDR/hat" -pkgdir deploy/p/hat \
-  -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 5000000ugnot \
+gnokey maketx addpkg -pkgpath "gno.land/p/$ADDR/hat/v0" -pkgdir deploy-v0/p/hat \
+  -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 6000000ugnot \
   -chainid onyx-1 -remote "$RPC" urim-deployer
 
-gnokey maketx addpkg -pkgpath "gno.land/r/$ADDR/urim" -pkgdir deploy/r/urim \
+gnokey maketx addpkg -pkgpath "gno.land/r/$ADDR/urim/v0" -pkgdir deploy-v0/r/urim \
   -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 6000000ugnot \
   -chainid onyx-1 -remote "$RPC" urim-deployer
 ```
 
 `p/hat` must be enabled before `r/urim` (it imports it). If Onyx queues packages for approval, check status at
 `https://gpas.latest.testnets.gno.land` by exact package path, and wait for `p/hat` before sending `r/urim`.
-Record below: tx hash (`TX HASH:` line), height, date.
+These exact commands (with `-chainid dev`) were rehearsed against gnodev v1.8.0; see `docs/LOG.md`.
 
 | Package | Path | Tx hash | Height | Date |
 |---|---|---|---|---|
-| p/hat (v0) | `gno.land/p/<DEPLOYER_ADDR>/hat` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
-| r/urim (v0) | `gno.land/r/<DEPLOYER_ADDR>/urim` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
+| p/hat (v0) | `gno.land/p/<DEPLOYER_ADDR>/hat/v0` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
+| r/urim (v0) | `gno.land/r/<DEPLOYER_ADDR>/urim/v0` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
 
 Smoke test once enabled (read-only, no key needed):
 
 ```sh
-gnokey query vm/qeval --data "gno.land/r/$ADDR/urim.Stats()" -remote "$RPC"
-# gnoweb: https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/urim
+gnokey query vm/qeval --data "gno.land/r/$ADDR/urim/v0.Stats()" -remote "$RPC"
+# expect: ("{\"completed\":0,\"people\":0,\"voided\":0,\"draws\":0}" string)
+# gnoweb: https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/urim/v0
 ```
 
 ## 3. Vercel (Grok Bot)
@@ -97,3 +99,80 @@ See `docs/VERCEL.md` for the full table. In short: one project, Root Directory `
 If `RELAY_ACCOUNTS=4`, the four relay addresses (HD accounts 0..3 of `RELAY_KEY`) each need funds. Print them
 with `cd web && RELAY_KEY=... RELAY_ACCOUNTS=4 npx tsx scripts/dev-key.mts` on a machine where the mnemonic
 is already present, and fund each from the faucet.
+
+## 4. Final deploy (target Sat 12 Dec)
+
+Same as v0 with **v1**, all three packages, in this order:
+
+```sh
+export ADDR=<DEPLOYER_ADDR> ORIGIN=<APP_ORIGIN> RPC=https://rpc.onyx.testnets.gno.land:443
+git pull && scripts/set-namespace.sh "$ADDR" "$ORIGIN" v1 deploy-v1
+
+gnokey maketx addpkg -pkgpath "gno.land/p/$ADDR/hat/v1" -pkgdir deploy-v1/p/hat \
+  -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 6000000ugnot -chainid onyx-1 -remote "$RPC" urim-deployer
+# wait until p/hat/v1 is enabled, then:
+gnokey maketx addpkg -pkgpath "gno.land/r/$ADDR/urim/v1" -pkgdir deploy-v1/r/urim \
+  -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 6000000ugnot -chainid onyx-1 -remote "$RPC" urim-deployer
+gnokey maketx addpkg -pkgpath "gno.land/r/$ADDR/rolecall/v1" -pkgdir deploy-v1/r/rolecall \
+  -gas-fee 100000ugnot -gas-wanted 100000000 -max-deposit 3000000ugnot -chainid onyx-1 -remote "$RPC" urim-deployer
+
+gnokey query vm/qeval --data "gno.land/r/$ADDR/urim/v1.Stats()" -remote "$RPC"
+```
+
+| Package | Path | Tx hash | Height | Date |
+|---|---|---|---|---|
+| p/hat (final) | `gno.land/p/<DEPLOYER_ADDR>/hat/v1` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
+| r/urim (final) | `gno.land/r/<DEPLOYER_ADDR>/urim/v1` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
+| r/rolecall (final) | `gno.land/r/<DEPLOYER_ADDR>/rolecall/v1` | `<TX_HASH>` | `<HEIGHT>` | `<DATE>` |
+
+### Point the web app at it
+
+In Vercel (Production), set and redeploy:
+
+```
+ONYX_RPC=https://rpc.onyx.testnets.gno.land:443
+CHAIN_ID=onyx-1
+URIM_REALM_PATH=gno.land/r/<DEPLOYER_ADDR>/urim/v1
+HAT_PKG_PATH=gno.land/p/<DEPLOYER_ADDR>/hat/v1
+ROLECALL_REALM_PATH=gno.land/r/<DEPLOYER_ADDR>/rolecall/v1
+GNOWEB_URL=https://onyx.testnets.gno.land
+APP_ORIGIN=<APP_ORIGIN>
+RELAY_KEY=<secret: urim-relay mnemonic>
+RELAY_ACCOUNTS=4
+```
+
+A full check without the UI, from any machine that has those env vars (e.g. a Codespace with the secrets):
+`make draw6` runs a 6-person draw through the same relay code and verifies it from chain state.
+
+### Record the gnoweb URLs (and copy them into the README placeholders)
+
+| Page | URL |
+|---|---|
+| Realm home (open draws + counter) | `https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/urim/v1` |
+| One draw | `https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/urim/v1:<ID>` |
+| Package source | `https://onyx.testnets.gno.land/p/<DEPLOYER_ADDR>/hat/v1` |
+| Rolecall | `https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/rolecall/v1` |
+| Web app | `<APP_URL>` |
+
+## 5. Fallback if Onyx approval is still pending on Wed 16 Dec
+
+Run everything on gnodev in a Codespace and record from there. Nothing here touches Onyx.
+
+```sh
+make chain        # terminal 1: gnodev with p/hat, r/urim, r/rolecall + a funded throwaway relay key
+make web          # terminal 2: the app on :3000 (reads web/.env.local)
+make draw6        # optional: a scripted 6-person draw in the terminal, with tx hashes
+cd e2e && npx playwright test --trace off --headed   # 6 phones on screen; or open :3000 on a real phone via the forwarded port
+```
+
+Screen recording path for the demo: the Playwright run above, or `e2e/recordings/` if you run
+`E2E_VIDEO=1 npx playwright test tests/draw.spec.ts` (videos per phone, gitignored). Say on screen that it is
+a local gnodev chain, not Onyx.
+
+## 6. Other placeholders for Grok Bot
+
+- Logo: put files in `web/public/brand/` (`logo.svg`, `icon-512.png`), then the app's `Mark` component and
+  `public/icon.svg` can be swapped to it.
+- Demo video URL, live links, tx hashes and usage numbers: the `<...>` placeholders in `README.md`.
+- Usage numbers come from the public counter:
+  `gnokey query vm/qeval --data "gno.land/r/$ADDR/urim/v1.Stats()" -remote "$RPC"`.
