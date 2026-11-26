@@ -113,3 +113,34 @@ practices / 100 SEO; draw page 98 / 100 / 100 / 100 after putting metadata in th
 (`htmlLimitedBots`) and fixing the theme button's accessible name. `npm test` 5/5. No colours outside the
 tokens (hex appears only as token values in the OG image and the theme-color meta, where CSS variables
 cannot be read).
+
+## 2026-11-26 — F. Polish and acceptance check
+
+Merged Grok Bot's logo commit (`web/public/brand/`, icons, manifest, OG wiring) and pointed README and DEMO at
+it. After the merge, re-verified from scratch: `gno test ./...` green, `npm test` 5/5, `next build` OK, and
+`E2E_START=1 npx playwright test` (Playwright boots a fresh gnodev and the app, as CI does) 4/4, with the
+6-person draw revealed in 14.7 s. GitHub Actions: run 7 (step D) and run 8 (logo) green in all three jobs
+(gitleaks, gno lint + test, Playwright e2e).
+
+Acceptance criteria:
+1. `p/hat`, `r/urim`, `r/rolecall` exist and match `docs/PROTOCOL.md`. ✓
+2. Every phase covered by unit tests and filetests, attack cases included; CI green. ✓
+3. Playwright and `make draw6` 6-person draws: one circle, nobody gets themselves, each name once, no
+   pairing in any page or response. ✓
+4. Signatures verified in the realm with `crypto/ed25519`; replays rejected; organiser cannot pick
+   shufflers or take a turn (filetests z03, z07, z08, z11, z12). ✓
+5. `Void()` as specified; tampering voids for everyone (filetests z04 to z06, z09, z10, z13, z17; e2e). ✓
+6. Render lists draws and shows one with buttons, fingerprints, checks, counter, never a pairing. ✓
+7. Web app features, light/dark, reduced motion, Lighthouse mobile 94 to 98 performance and 100 for
+   accessibility, best practices and SEO, tokens only. ✓
+8. Relay: signed calls to our functions only, rate limited, env key, tx hash, never sees user keys. ✓
+9. `r/rolecall` imports `p/hat`, deals hidden roles, own filetests. ✓
+10. `.devcontainer`, CI (gno, Playwright, gitleaks), `.env.example`, Vercel config, HANDOFF with exact v0 and
+    final `gnokey` commands (rehearsed on gnodev). ✓
+11. README, SECURITY and DEMO complete; no submission copy, no social posts, no outreach. ✓
+12. No secrets in git (gitleaks with extra mnemonic rules); no "Gno"-prefixed name; visibility never touched. ✓
+13. Codespaces path: `make chain`, `make web`, `make draw6`, exercised here with the same scripts. ✓
+
+Still for Grok Bot (see HANDOFF): fund keys, set Vercel env, run the v0 and final deploys, fill the README
+placeholders (live links, tx hashes, counter numbers, video URL). The Codespaces devcontainer itself was not
+booted from here (no Codespaces access in this environment); its install steps are the same ones CI runs.
