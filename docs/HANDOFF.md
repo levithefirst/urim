@@ -82,3 +82,18 @@ Smoke test once enabled (read-only, no key needed):
 gnokey query vm/qeval --data "gno.land/r/$ADDR/urim.Stats()" -remote "$RPC"
 # gnoweb: https://onyx.testnets.gno.land/r/<DEPLOYER_ADDR>/urim
 ```
+
+## 3. Vercel (Grok Bot)
+
+See `docs/VERCEL.md` for the full table. In short: one project, Root Directory `web`, env vars `ONYX_RPC`,
+`CHAIN_ID`, `URIM_REALM_PATH`, `HAT_PKG_PATH`, `ROLECALL_REALM_PATH`, `GNOWEB_URL`, `APP_ORIGIN`, and the secret
+`RELAY_KEY` (mnemonic of `urim-relay`). Preview against gnodev first, then point at Onyx once v0 is live.
+
+| Deployment | URL | Points at | Date |
+|---|---|---|---|
+| Preview (gnodev) | `<PREVIEW_URL>` | gnodev | `<DATE>` |
+| Production (Onyx) | `<APP_URL>` | `onyx-1` | `<DATE>` |
+
+If `RELAY_ACCOUNTS=4`, the four relay addresses (HD accounts 0..3 of `RELAY_KEY`) each need funds. Print them
+with `cd web && RELAY_KEY=... RELAY_ACCOUNTS=4 npx tsx scripts/dev-key.mts` on a machine where the mnemonic
+is already present, and fund each from the faucet.

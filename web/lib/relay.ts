@@ -92,9 +92,16 @@ function isSequenceError(e: unknown) {
   return /sequence|unauthorized|signature verification failed/i.test(String((e as Error)?.message ?? e));
 }
 
+export interface Broadcast {
+  hash: string;
+  height?: string;
+  gasUsed?: string;
+  result?: string; // the function's return value as Gno prints it, e.g. "(3 int64)"
+}
+
 // broadcast sends the call and waits for the block. Returns the tx hash, or
 // throws the realm's own error message (e.g. "urim: replayed or stale nonce").
-export async function broadcast(c: Call): Promise<{ hash: string; height?: string; gasUsed?: string }> {
+export async function broadcast(c: Call): Promise<Broadcast> {
   const cfg = serverConfig();
   return withAccount(async (a) => {
     const p = await provider();
@@ -123,10 +130,16 @@ export async function broadcast(c: Call): Promise<{ hash: string; height?: strin
         const res = (await a.wallet.sendTransaction(signed, TransactionEndpoint.BROADCAST_TX_COMMIT)) as {
           hash: string;
           height?: string;
-          deliver_tx?: { GasUsed?: string };
+          deliver_tx?: { GasUsed?: string; ResponseBase?: { Data?: string } };
         };
         a.sequence = a.sequence + 1n;
-        return { hash: res.hash, height: res.height, gasUsed: res.deliver_tx?.GasUsed };
+        const data = res.deliver_tx?.ResponseBase?.Data;
+        return {
+          hash: res.hash,
+          height: res.height,
+          gasUsed: res.deliver_tx?.GasUsed,
+          result: data ? Buffer.from(data, "base64").toString("utf8").trim() : undefined,
+        };
       } catch (e) {
         if (isSequenceError(e) && attempt < 4) {
           a.accountNumber = a.sequence = undefined;

@@ -77,3 +77,4 @@ secrets/
 # Generated recordings kept out unless copied to docs/media
 e2e/recordings/
 deploy/
+gnodev.log

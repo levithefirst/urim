@@ -46,3 +46,27 @@ Verified:
 Found: gnoweb v1.8 uses a realm's leading `#` title and first paragraph as page metadata only for official and
 operator pages; other realms are titled by path. Render is shaped for it anyway; rich link previews come from
 the web app's own OG tags.
+
+## 2026-11-26 — C. Phone web app and relay
+
+Landed:
+- `web/` Next.js 15.5 + Tailwind v4 + libsodium-wrappers, mobile-first, design tokens only (`app/globals.css`
+  holds the given variables, then the `@theme` block; light, dark via class / `data-theme` and
+  `prefers-color-scheme`, with a `data-theme="light"` escape and an Auto/Light/Dark switch).
+- Create (title, budget, exchange date, live or async), share link with an OG card
+  ("Urim: Secret Santa for Office Crew. 6 joined. Nobody can peek."), join with keys in IndexedDB and a
+  "this phone holds your ticket" note, QR / code backup and restore, live progress strip in plain words,
+  automatic turns (`lib/engine.ts`), "Waiting for Ada to open the link" with a `wa.me` nudge, the folded-slip
+  reveal (reduced-motion safe) with Hide and the "your phone checked" list, the voided state with one-tap
+  "Start a fresh draw with the same people" (`Relink`), and "Join the fresh draw" on every other phone.
+- `app/api/relay`: only our realm's functions, shape and Ed25519 signature checked before broadcast
+  (`verifyCall`, the same bytes the realm verifies), per-IP and per-draw rate limits, replay cache,
+  explicit account sequence handling with retry, gas sized to the call, returns tx hash (and the
+  return value, so Create can give back the draw id). `app/api/state/[id]` reads `State(id)` with
+  gno-js-client. Everything network-specific is env (`lib/config.ts`), so gnodev to Onyx is env only.
+- `web/vercel.json`, `docs/VERCEL.md`, HANDOFF Vercel section.
+
+Verified: `tsc --noEmit` clean, `next build` OK (home page 109 kB first load). Against gnodev v1.8.0 with
+`next start`, a Playwright run with 6 browser contexts (no wallet) created, joined, drew and revealed in
+12.3 s; a tampering shuffler voided the draw on every phone and the one-tap restart worked (the e2e suite
+lands in D). Screenshots of home (light), a draw (dark) and the OG card checked by eye.
