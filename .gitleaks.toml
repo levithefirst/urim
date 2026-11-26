@@ -1,0 +1,13 @@
+# Default gitleaks rules plus guards for the secrets this project handles.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "urim-relay-key"
+description = "A value assigned to RELAY_KEY (the relay's mnemonic)"
+regex = '''RELAY_KEY\s*[=:]\s*["']?[a-z]+( [a-z]+){11,}'''
+
+[[rules]]
+id = "bip39-mnemonic"
+description = "Something that looks like a 12 or 24 word BIP39 mnemonic in a string"
+regex = '''["'`]([a-z]{3,8} ){11}[a-z]{3,8}( ([a-z]{3,8} ){11}[a-z]{3,8})?["'`]'''

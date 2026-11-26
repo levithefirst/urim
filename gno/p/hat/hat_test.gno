@@ -416,8 +416,7 @@ func TestDeadlines(t *testing.T) {
 	if m.Expire(t0.Add(18 * time.Minute)) {
 		t.Error("turn 2 should have its own 10 minutes")
 	}
-	who := m.Expected()
-	if !m.Expire(t0.Add(20*time.Minute)) || m.Reason() != "timed out in Mix1 waiting for shuffler #"+strconv.Itoa(who+1) {
+	if !m.Expire(t0.Add(20*time.Minute)) || m.Reason() != "timed out in Mix1 waiting for shuffler 2 of 3" {
 		t.Errorf("mix timeout: %q", m.Reason())
 	}
 }

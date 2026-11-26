@@ -34,8 +34,8 @@ e2e:
 
 ## Scripted 6-person draw against a running gnodev, from the command line.
 draw6:
-	cd web && npx tsx ../scripts/draw6.ts
+	cd web && npx tsx scripts/draw6.mts
 
 ## Regenerate the signed test vectors the filetests replay.
 vectors:
-	cd web && npx tsx ../scripts/gen-vectors.ts
+	cd web && npx tsx scripts/gen-vectors.mts

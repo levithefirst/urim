@@ -364,8 +364,8 @@ func (h *Hat) waitingFor() string {
 	if h.phase == Join {
 		return " (the roster was never locked)"
 	}
-	if e := h.Expected(); e >= 0 {
-		return " waiting for shuffler #" + strconv.Itoa(e+1)
+	if h.Expected() >= 0 {
+		return " waiting for shuffler " + strconv.Itoa(h.turn+1) + " of " + strconv.Itoa(len(h.shufflers))
 	}
 	return " waiting for " + strconv.Itoa(len(h.members)-h.Count()) + " phone(s)"
 }
