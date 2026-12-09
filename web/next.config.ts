@@ -6,7 +6,7 @@ const config: NextConfig = {
   // Put <title>/OG tags in the initial <head> for every client, so link
   // previews and audits always see them (Next streams them otherwise).
   htmlLimitedBots: /.*/,
-  serverExternalPackages: ["@gnolang/gno-js-client", "@gnolang/tm2-js-client"],
+  // serverExternalPackages removed: external CJS require of ESM @noble/hashes 2.x fails on Vercel runtime
   async headers() {
     return [
       {

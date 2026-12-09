@@ -11,7 +11,7 @@ app, no wallet, no sign-up. The draw runs on a Gno.land realm, which checks ever
 ![Six phones run a draw: create, join, shuffle three times, check, fold, shuffle again, reveal. Each phone ends on a different name, in one circle.](docs/media/draw-6-phones.gif)
 
 *Six browser phones on a local gnodev chain, recorded from the real app (sped up).*
-Official demo video: `<DEMO_VIDEO_URL>`
+Official demo video: coming soon
 
 > Urim is an independent hackathon project for the Gno.land Gnome Tavern hackathon. It is not made or
 > endorsed by Gno.land. It runs on the **testnet** only.
@@ -21,12 +21,12 @@ Official demo video: `<DEMO_VIDEO_URL>`
 | What | Link |
 |---|---|
 | Web app | https://urim-mu.vercel.app |
-| Realm `r/urim` on gnoweb (open draws + public counter) | `<GNOWEB_URIM_URL>` |
-| A finished draw on gnoweb | `<GNOWEB_DRAW_URL>` |
+| Realm `r/urim` on gnoweb (open draws + public counter) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0 |
+| A finished draw on gnoweb | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 |
 | Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
-| Example realm `r/rolecall` (imports `p/hat`) | `<GNOWEB_ROLECALL_URL>` |
-| Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim <TX_URIM>` · `r/rolecall <TX_ROLECALL>` |
-| Usage so far (from the realm's counter) | `<DRAWS_COMPLETED>` draws completed · `<PEOPLE>` people · `<VOIDED>` voided |
+| Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
+| Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
+| Usage so far (from the realm's counter) | 1 draw completed · 6 people · 1 voided |
 
 ## Why you can trust it
 
