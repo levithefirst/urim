@@ -146,6 +146,10 @@ directly.
 | Pay gas with a throwaway testnet key from the `RELAY_KEY` secret and return the tx hash | Call any other realm or function: the realm path comes from server env and the function from a fixed list |
 | Refuse or delay a call (which stalls a draw until its deadline, in public) | Learn anything the chain does not already show |
 
+**Why is there no wallet, if each phone holds a signing key?** The key lives in the browser and only signs that
+phone's own moves in this one draw. It holds no money and no tokens, so there is nothing to fund or connect. The
+relay pays the gas, and the realm checks each signature itself.
+
 ## Run it yourself (Codespaces + gnodev, 3 commands)
 
 Open this repository in GitHub Codespaces (the `.devcontainer` installs Go, Node and the official gno
@@ -161,6 +165,13 @@ make draw6    # terminal 3: a scripted 6-person draw through the relay, checked 
 
 You need `git`, `make` (the commands below are `make` targets), Node 22, Go 1.25.9, and the gno v1.8.0
 **source tree**, because `gnodev` finds the standard library through `GNOROOT`.
+
+Install `make` if `make --version` fails:
+
+```sh
+sudo apt-get install -y make     # Debian, Ubuntu, WSL on Windows
+xcode-select --install           # macOS (installs make with the command line tools)
+```
 
 ```sh
 # 1. The gno toolchain, built from source at v1.8.0 (installs gno, gnokey, gnodev to ~/.gno/bin,
