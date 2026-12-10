@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Card, Field } from "./ui";
+import { plainError } from "@/lib/plain";
 
 export function CreateForm() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export function CreateForm() {
       });
       router.push(`/d/${id}`);
     } catch (err) {
-      setError((err as Error).message);
+      setError(plainError(err));
       setBusy(false);
     }
   }

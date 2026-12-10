@@ -10,7 +10,7 @@ import { getTicket, putTicket, type Ticket } from "@/lib/store";
 import { Button, Card, Field, LinkButton } from "./ui";
 import { Reveal } from "./Reveal";
 import { Backup, Restore } from "./Backup";
-import { voidHeading } from "@/lib/plain";
+import { plainError, voidHeading } from "@/lib/plain";
 
 const STEPS = ["Check in", "Tickets", "Shuffle", "Check", "Fold", "Shuffle", "Open"];
 const STEP_OF: Record<string, number> = { Locked: 0, Seal1: 1, Mix1: 2, Check: 3, Seal2: 4, Mix2: 5, Revealed: 6 };
@@ -25,15 +25,18 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
   const [error, setError] = useState("");
   const busy = useRef(false);
   const lastTry = useRef({ key: "", at: 0 });
+  const netError = useRef(false);
 
   const refresh = useCallback(async () => {
     try {
       const next = await fetchState(id);
       setSt(next);
       // A voided draw has its own screen; an old step error would only confuse.
-      if (next?.phase === "Voided") setError("");
-    } catch {
-      setError("Can't reach the chain right now. Retrying…");
+      if (next?.phase === "Voided" || netError.current) setError("");
+      netError.current = false;
+    } catch (e) {
+      netError.current = true;
+      setError(plainError(e).replace(/ Tap to try again\.$/, " Retrying on its own."));
     }
   }, [id]);
 
@@ -76,7 +79,10 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
       } catch (e) {
         const msg = (e as Error).message;
         // A step another phone already finished, or a stale view: just re-read.
-        if (!/replayed|not allowed in this phase|already done|not your shuffle turn|deadline has not passed/.test(msg)) setError(msg);
+        if (!/replayed|not allowed in this phase|already done|not your shuffle turn|deadline has not passed/.test(msg)) {
+          netError.current = false;
+          setError(plainError(e).replace(/ Tap to try again\.$/, " This phone will try again on its own."));
+        }
       } finally {
         busy.current = false;
         setWorking("");
@@ -176,7 +182,7 @@ function JoinCard({ st, prefill, onJoined }: { st: DrawState; prefill: string; o
         const { joinDraw } = await import("@/lib/actions");
         onJoined(await joinDraw(st.id, name));
       } catch (e) {
-        setError((e as Error).message);
+        setError(plainError(e));
         setBusy(false);
       }
     },
@@ -232,7 +238,7 @@ function WaitingRoom({ st, me, isOrganiser, ticket, shareText, onLocked }: { st:
       await send(sign("Lock", "Join", [String(st.id), ticket.sign.pk], await takeNonce(ticket), { pk: unhex(ticket.sign.pk), sk: unhex(ticket.sign.sk) }));
       onLocked();
     } catch (e) {
-      setError((e as Error).message);
+      setError(plainError(e));
     } finally {
       setBusy(false);
     }
@@ -379,7 +385,7 @@ function Voided({ st, ticket, onRestarted }: { st: DrawState; ticket?: Ticket; o
                 const { restartDraw } = await import("@/lib/actions");
                 onRestarted(await restartDraw(st, ticket));
               } catch (e) {
-                setError((e as Error).message);
+                setError(plainError(e));
                 setBusy(false);
               }
             }}
