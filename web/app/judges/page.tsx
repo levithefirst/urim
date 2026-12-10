@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Header, Card, LinkButton } from "@/components/ui";
 import { Replay, type Phase } from "@/components/Replay";
 import { DemoSeat } from "@/components/DemoSeat";
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { publicConfig } from "@/lib/config";
-import { JUDGE_DRAWS, gnowebDraw, tryPublicDraw, type PublicDraw } from "@/lib/judges";
+import { JUDGE_DRAWS, gnowebDraw, restartStatus, tryPublicDraw, type PublicDraw } from "@/lib/judges";
 
 export const dynamic = "force-dynamic";
 
@@ -98,7 +99,7 @@ async function ReplayView({ id }: { id: number }) {
       <Card>
         <p className="inline-block rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-text">Replay</p>
         <h2 className="mt-2 text-xl font-bold" data-testid="judges-result">
-          {done ? `Draw #${draw.id} finished: ${n} people, ${draw.opened} slips opened` : `Draw #${draw.id} is at ${draw.phase}`}
+          {done ? `Draw #${draw.id} finished: ${n} people, ${draw.opened} slips opened` : draw.phase === "Voided" ? `Draw #${draw.id} was called off` : `Draw #${draw.id} is at ${draw.phase}`}
         </h2>
         <p className="mt-1 text-sm text-text-2">
           “{draw.title}”{draw.budget ? `, budget ${draw.budget}` : ""}. {done ? `Revealed ${JUDGE_DRAWS.seconds} seconds after Draw, on Onyx.` : ""}
@@ -189,14 +190,16 @@ async function RigView() {
     {
       title: "4. One tap restarted it",
       body: r
-        ? `The same ${r.names.length} people rejoined as draw #${r.id} (${r.phase === "Join" ? "waiting in the lobby" : r.phase}).`
+        ? `The same ${r.names.length} people rejoined as draw #${r.id}, which is ${restartStatus(r)}. This line reads the chain live.`
         : `One tap restarted it as draw #${JUDGE_DRAWS.restart}.`,
       id: JUDGE_DRAWS.restart,
       link: `Draw #${JUDGE_DRAWS.restart} on gnoweb`,
     },
   ];
+  const settled = r && (r.phase === "Voided" || (r.phase === "Revealed" && r.completed));
   return (
     <>
+      {!settled && <AutoRefresh />}
       {(a.down || b.down) && <Down />}
       <ol className="flex flex-col gap-3" aria-label="Cheat attempt story">
         {steps.map((s) => (

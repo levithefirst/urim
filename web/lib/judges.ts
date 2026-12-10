@@ -84,3 +84,11 @@ export const JUDGE_DRAWS = {
   restart: Number(process.env.JUDGES_RESTART_DRAW) || 3,
   seconds: "57.7",
 };
+
+// Where the restarted draw stands, in plain words, from live chain data.
+export function restartStatus(r: PublicDraw): string {
+  if (r.phase === "Join") return "waiting in the lobby";
+  if (r.phase === "Revealed" && r.completed) return `finished, ${r.opened} of ${r.names.length} slips opened`;
+  if (r.phase === "Voided") return "called off too";
+  return `in progress (${r.phase})`;
+}
