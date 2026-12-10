@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Card, Field } from "./ui";
 import { plainError } from "@/lib/plain";
 
@@ -9,9 +9,14 @@ export function CreateForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [mode, setMode] = useState<"live" | "async">("live");
+  // A ref, not state: two taps in the same frame both see the old state, but
+  // they see the same ref, so only the first one sends.
+  const sending = useRef(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     const f = new FormData(e.currentTarget);
     setBusy(true);
     setError("");
@@ -28,6 +33,7 @@ export function CreateForm() {
     } catch (err) {
       setError(plainError(err));
       setBusy(false);
+      sending.current = false;
     }
   }
 
