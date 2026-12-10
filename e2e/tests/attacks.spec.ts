@@ -10,6 +10,12 @@ test("a shuffler drops a slip: the draw is voided for everyone, then restarted i
   await fs[0].page.getByRole("button", { name: "Draw names" }).click();
   for (const f of fs) await expect(f.page.getByTestId("voided")).toBeVisible({ timeout: 180_000 });
   for (const f of fs) await expect(f.page.getByText("the hat was tampered with")).toBeVisible();
+  // One plain heading, and no red error banner on the void screen.
+  for (const f of fs) {
+    await expect(f.page.getByRole("heading", { name: "Draw called off: cheat caught. Tap to restart." })).toBeVisible();
+    await expect(f.page.getByRole("alert").filter({ hasText: /./ })).toHaveCount(0); // Next.js keeps an empty route announcer
+    await expect(f.page.getByText(/urim: bad signature/)).toHaveCount(0);
+  }
   await expect(fs[0].page.getByTestId("receiver")).toHaveCount(0);
 
   // Honest phones from here on.

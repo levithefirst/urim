@@ -10,6 +10,7 @@ import { getTicket, putTicket, type Ticket } from "@/lib/store";
 import { Button, Card, Field, LinkButton } from "./ui";
 import { Reveal } from "./Reveal";
 import { Backup, Restore } from "./Backup";
+import { voidHeading } from "@/lib/plain";
 
 const STEPS = ["Check in", "Tickets", "Shuffle", "Check", "Fold", "Shuffle", "Open"];
 const STEP_OF: Record<string, number> = { Locked: 0, Seal1: 1, Mix1: 2, Check: 3, Seal2: 4, Mix2: 5, Revealed: 6 };
@@ -27,7 +28,10 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
 
   const refresh = useCallback(async () => {
     try {
-      setSt(await fetchState(id));
+      const next = await fetchState(id);
+      setSt(next);
+      // A voided draw has its own screen; an old step error would only confuse.
+      if (next?.phase === "Voided") setError("");
     } catch {
       setError("Can't reach the chain right now. Retrying…");
     }
@@ -109,7 +113,7 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
         </p>
       </div>
 
-      {error && (
+      {error && st.phase !== "Voided" && (
         <p role="alert" className="rounded-xl border border-border-subtle bg-surface-2 p-3 text-sm text-danger">
           {error}
         </p>
@@ -354,7 +358,9 @@ function Voided({ st, ticket, onRestarted }: { st: DrawState; ticket?: Ticket; o
   const [error, setError] = useState("");
   return (
     <Card>
-      <h2 className="text-lg font-semibold" data-testid="voided">This draw was called off</h2>
+      <h2 className="text-xl font-bold" data-testid="voided">
+        {voidHeading(st.reason)}
+      </h2>
       <p className="mt-2">{plainReason(st.reason)}</p>
       <p className="mt-2 text-sm text-text-2">Nobody learned who had whom. That's the point: tampering shows, and it cancels the draw for everyone.</p>
       <p className="mt-2 text-xs text-text-2">On chain: {st.reason}</p>
