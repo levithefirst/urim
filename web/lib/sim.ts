@@ -50,11 +50,13 @@ export interface Sim {
 }
 
 const enc = new TextEncoder();
-const seedFor = (tag: string) => sha256(enc.encode("urim-sim/" + tag));
+// The salt is empty for the signed test vectors, so they stay reproducible. A demo draw on a
+// chain passes a random salt, so its keys and shuffles cannot be guessed from the draw id.
+const seedFor = (tag: string, salt = "") => sha256(enc.encode("urim-sim/" + salt + tag));
 
 // Deterministic shuffle for reproducible vectors.
-function rng(tag: string) {
-  let state = seedFor(tag);
+function rng(tag: string, salt = "") {
+  let state = seedFor(tag, salt);
   let i = 0;
   return (n: number) => {
     if (i + 4 > state.length) {
@@ -67,12 +69,15 @@ function rng(tag: string) {
   };
 }
 
-export function simulate(names: string[], opts: { drawId?: number; attack?: Attack; mode?: "live" | "async"; title?: string } = {}): Sim {
+export function simulate(names: string[], opts: { drawId?: number; attack?: Attack; mode?: "live" | "async"; title?: string; salt?: string } = {}): Sim {
   const id = opts.drawId ?? 1;
+  const salt = opts.salt ?? "";
+  const seedFor_ = (tag: string) => seedFor(tag, salt);
+  const rng2 = (tag: string) => rng(tag, salt);
   const attack = opts.attack ?? "none";
   const steps: Step[] = [];
   const extra: Record<string, Call> = {};
-  const people = names.map((name) => ({ name, id: newIdentity(seedFor(`${id}/${name}`)) }));
+  const people = names.map((name) => ({ name, id: newIdentity(seedFor_(`${id}/${name}`)) }));
   const nonces = new Map<string, number>();
   const next = (s: Signer) => {
     const k = hex(s.pk);
@@ -105,7 +110,7 @@ export function simulate(names: string[], opts: { drawId?: number; attack?: Atta
   const sim: Sim = { steps, people, shufflers, slots: [], slotKeys: [], receiverOf: {}, extra };
 
   // Round one: slots.
-  const slots = people.map((p) => newSlot(seedFor(`${id}/${p.name}/slot`)));
+  const slots = people.map((p) => newSlot(seedFor_(`${id}/${p.name}/slot`)));
   sim.slotKeys = slots;
   for (const [i, p] of people.entries()) {
     const s = p.id.sign;
@@ -119,9 +124,9 @@ export function simulate(names: string[], opts: { drawId?: number; attack?: Atta
 
   for (let t = 0; t < shufflers.length; t++) {
     const who = people[shufflers[t]];
-    let out = peel(contents, who.id.box, rng(`${id}/mix1/${t}`));
+    let out = peel(contents, who.id.box, rng2(`${id}/mix1/${t}`));
     if (attack === "drop-slip" && t === 0) out = out.slice(1);
-    if (attack === "swap-slot" && t === 1) out[0] = onion(newSlot(seedFor("evil")).pk, boxes.slice(t + 1));
+    if (attack === "swap-slot" && t === 1) out[0] = onion(newSlot(seedFor_("evil")).pk, boxes.slice(t + 1));
     if (attack === "dup-slot" && t === shufflers.length - 1) out[1] = out[0];
     push(`mix1-${t + 1}`, sign("Mix", "Mix1", [sid, hex(who.id.sign.pk), out.map(b64).join(",")], next(who.id.sign), who.id.sign));
     if (attack === "drop-slip" || (attack === "dup-slot" && t === shufflers.length - 1)) return sim;
@@ -153,12 +158,12 @@ export function simulate(names: string[], opts: { drawId?: number; attack?: Atta
   contents = steps.filter((x) => x.label.startsWith("seal2-")).map((x) => unb(x.call.args[2]));
   for (let t = 0; t < shufflers.length; t++) {
     const who = people[shufflers[t]];
-    const out = peel(contents, who.id.box, rng(`${id}/mix2/${t}`));
+    const out = peel(contents, who.id.box, rng2(`${id}/mix2/${t}`));
     const last = t === shufflers.length - 1;
     if (attack === "dup-slip" && last) out[1] = out[0];
     if (attack === "forge-slip" && last) {
       // Keep the address of out[0], write a slip from a slot the shuffler made up.
-      out[0] = buildSlip(id, newSlot(seedFor("forger")), out[0].slice(0, 32), "Mallory");
+      out[0] = buildSlip(id, newSlot(seedFor_("forger")), out[0].slice(0, 32), "Mallory");
     }
     push(`mix2-${t + 1}`, sign("Mix", "Mix2", [sid, hex(who.id.sign.pk), out.map(b64).join(",")], next(who.id.sign), who.id.sign));
     if (attack === "dup-slip" && last) return sim;

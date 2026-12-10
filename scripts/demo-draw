@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Makes the "Judge Demo" draw on whatever chain web/.env.local or your env points at,
+# and writes web/public/demo/judge-demo.json. Needs RELAY_KEY (testnet relay mnemonic).
+set -euo pipefail
+cd "$(dirname "$0")/../web"
+exec npx tsx scripts/demo-draw.mts "$@"
