@@ -14,6 +14,17 @@ async function finishedDraw(page: Page): Promise<number> {
   throw new Error("no finished draw on this chain");
 }
 
+// Making the demo draw also guarantees a finished draw on a fresh chain.
+let file = "";
+let demo: { seat: { name: string; slot: { sk: string } } };
+
+test.beforeAll(() => {
+  const dir = mkdtempSync(join(tmpdir(), "urim-demo-"));
+  file = join(dir, "judge-demo.json");
+  execFileSync("bash", ["../scripts/demo-draw"], { env: { ...process.env, DEMO_OUT: file }, stdio: "pipe", timeout: 150_000 });
+  demo = JSON.parse(readFileSync(file, "utf8"));
+});
+
 test("without a demo file /judges falls back and does not promise a name", async ({ page }) => {
   await page.route("**/demo/judge-demo.json", (r) => r.fulfill({ status: 404, contentType: "text/html", body: "not found" }));
   await page.goto(`/judges?draw=${await finishedDraw(page)}`);
@@ -26,16 +37,6 @@ test("without a demo file /judges falls back and does not promise a name", async
 });
 
 test.describe("with a demo file made by scripts/demo-draw", () => {
-  let file = "";
-  let demo: { seat: { name: string; slot: { sk: string } } };
-
-  test.beforeAll(() => {
-    const dir = mkdtempSync(join(tmpdir(), "urim-demo-"));
-    file = join(dir, "judge-demo.json");
-    execFileSync("bash", ["../scripts/demo-draw"], { env: { ...process.env, DEMO_OUT: file }, stdio: "pipe", timeout: 150_000 });
-    demo = JSON.parse(readFileSync(file, "utf8"));
-  });
-
   test("the demo seat shows a real name, clearly labelled, on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.route("**/demo/judge-demo.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: readFileSync(file, "utf8") }));
