@@ -144,3 +144,30 @@ Acceptance criteria:
 Still for Grok Bot (see HANDOFF): fund keys, set Vercel env, run the v0 and final deploys, fill the README
 placeholders (live links, tx hashes, counter numbers, video URL). The Codespaces devcontainer itself was not
 booted from here (no Codespaces access in this environment); its install steps are the same ones CI runs.
+
+## 2026-12-10 — Round 1 fixes (judge feedback, about 6.6/10)
+
+Order of work and commits on `main`:
+
+1. `24d66fa` `/judges`: a labelled replay of draw #1 read live from Onyx (phases, checks, one ordinary seat with
+   the slip hidden), `/judges?view=rig` (voided #2, restart #3), `JUDGES.md`, links from the homepage and README.
+   No pairing is shown anywhere. We do not hold any phone's keys, so the seat card cannot show a real name.
+2. `0a5dda1` Void screen: heading "Draw called off: cheat caught. Tap to restart." (timeouts say "it ran out of
+   time"), no red banner, stale step errors hidden.
+3. `e8b9c9f` `plainError()` in `web/lib/plain.ts`: relay 503s, "Failed to fetch" and `urim:`/`hat:` strings
+   become short sentences with a retry hint. Raw bodies are never shown.
+4. `152030e` Create debounced with a ref guard. The same-tick test fails without it (2 Create calls).
+5. `6023aa8` `/compare`: same six names, a labelled public-seed illustration (our own code) next to draw #1.
+6. `2610981` README top 9 lines, promise/limits table, "Who can see the pairs?", "What's next", setup outside
+   Codespaces, `docs/PROMISE.md`. Removed the dead `make dev` target.
+7. `d13227c` e2e: mid-draw offline and relay 503 test; alert checks scoped to `main`.
+
+Accuracy note: Secret Santa Organizer's own pages say the organiser cannot see assignments after the emails
+are sent, so the README does not claim it lets the organiser look. DrawNames and Elfster help pages say the
+organiser can. Elfster's "How Elfster Works" page says the opposite of its help-center article; we cite the
+help-center article.
+
+Checks: unit tests 13/13; local Playwright 16/16 (attacks and resilience re-run after fixing a selector that
+counted Next.js's route announcer); README cold run in a fresh dir and HOME (installer, `npm ci`, `make test`,
+`make chain`, `make web`, `make draw6`) passed; `/judges` replay result in about 0.3 s at 390px; judges spec
+7/7 against production.
