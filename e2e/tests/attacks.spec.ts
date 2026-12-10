@@ -13,7 +13,7 @@ test("a shuffler drops a slip: the draw is voided for everyone, then restarted i
   // One plain heading, and no red error banner on the void screen.
   for (const f of fs) {
     await expect(f.page.getByRole("heading", { name: "Draw called off: cheat caught. Tap to restart." })).toBeVisible();
-    await expect(f.page.getByRole("alert").filter({ hasText: /./ })).toHaveCount(0); // Next.js keeps an empty route announcer
+    await expect(f.page.locator("main [role=alert]")).toHaveCount(0); // the page's own alerts, not the Next.js route announcer
     await expect(f.page.getByText(/urim: bad signature/)).toHaveCount(0);
   }
   await expect(fs[0].page.getByTestId("receiver")).toHaveCount(0);
