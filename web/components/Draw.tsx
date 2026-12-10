@@ -107,7 +107,7 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
   const joined = me >= 0;
   const isOrganiser = joined && st.organiser === ticket!.sign.pk;
   const link = `${config.origin}/d/${st.id}`;
-  const shareText = `Urim: Secret Santa for ${st.title}. ${st.people.length} joined. Nobody can peek. Join here: ${link}`;
+  const shareText = `Urim: Secret Santa for ${st.title}. ${st.people.length} joined. The organiser can't peek. Join here: ${link}`;
 
   return (
     <main className="flex flex-1 flex-col gap-4" data-phase={st.phase}>

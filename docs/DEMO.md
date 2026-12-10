@@ -8,7 +8,7 @@ item was checked. Filming and the official video are Grok Bot's job (see `docs/H
   (`docs/media/draw-6-phones.gif`, 360 px wide phones, light and dark).
 - [x] **A share link shows a correct OG preview card.** `/d/<id>` has `og:title`, `og:description` and
   `og:image` in the initial `<head>`; the image route renders "Secret Santa for Office Crew / 6 joined.
-  Nobody can peek." Check: `curl -s <app>/d/<id> | grep og:`.
+  The organiser can't peek." Check: `curl -s <app>/d/<id> | grep og:`.
 - [x] **Join, Draw, automatic shuffle turns, the reveal animation (and a reduced-motion path), and the
   "your phone checked" list all work without a wallet.** e2e runs with no wallet. The slip animation sits
   inside `@media (prefers-reduced-motion: no-preference)`; with reduced motion the slip simply appears.

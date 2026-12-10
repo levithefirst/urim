@@ -1,6 +1,6 @@
 # Urim
 
-**Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom.**
+**Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.**
 
 Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
@@ -42,7 +42,7 @@ Official demo video: coming soon
   phone only ever learns its own name.
 - **The organiser can't rig it.** Three shufflers are picked by the realm from a seed every phone helped
   make, never by the organiser. In groups of five or more the organiser is never a shuffler.
-- **Nobody can draw themselves.** The tickets are arranged in one circle, and each ticket gives to the next.
+- **No one draws themselves.** The tickets are arranged in one circle, and each ticket gives to the next.
 - **Tampering shows.** Every phone checks that its own ticket made it through and that its slip is genuine.
   If anything is off, the draw is called off for everyone, in public, and nobody learns a pairing.
 - **Every move is signed by the person who made it.** The realm checks each signature itself, so the relay
@@ -52,11 +52,18 @@ Official demo video: coming soon
 
 | What Urim promises | What we don't claim |
 |---|---|
-| Nobody sees who gives to whom: not the organiser, not other members, not the chain page, not the relay. Each phone opens only its own slip. | If all 3 shufflers collude, they could learn the pairs. Any 2 cannot. |
+| Nobody can see who gives to whom, unless all 3 shufflers team up: not the organiser, not other members, not the chain page, not the relay. Each phone opens only its own slip. | If all 3 shufflers collude, they could learn the pairs. Any 2 cannot. |
 | A shuffler who tampers with the hat is caught by a phone, and the draw is called off for everyone, in public. | Urim detects tampering. It can't prove who cheated. |
 | Nobody draws themselves. The names form one circle. | With 3 people there is only one possible circle, so each can work out the rest. Groups of 5+ get the full protection. |
 | The relay can't forge a move. The realm checks each person's own signature. | The relay can stall a draw by refusing or delaying calls. A stall ends in a public void, not a wrong result. |
 | Everything runs on a Gno.land realm you can read on gnoweb. | It runs on a testnet. The draws shown are our own test runs, not real users. |
+
+**Who gets blamed.** If a mix turn is bad (wrong count or size, a duplicate), the realm voids the draw itself.
+The "Why" line on gnoweb names the turn (for example "Mix1 turn 2"), and the People list on gnoweb marks which
+person is shuffler 2, so you can see whose turn it was. (The transaction's sender is the relay, which pays for
+every move, so the turn and the People list are what name the shuffler.) If a phone raises the void, for
+example "Bea: my slot is missing", the reason names the reporter, not the cheater. When a cheat keeps the
+hat's shape, nobody can be named.
 
 ## How it works
 
@@ -113,7 +120,7 @@ As of 10 Dec 2026, from each tool's own pages. Check them yourself.
 | Elfster | The organiser and any assistant: "Show All Draws". | [Elfster help](https://help.elfster.com/en/articles/11500522-how-do-i-see-who-someone-or-everyone-drew) |
 | Secret Santa Organizer | It says the organiser can't see assignments after the emails are sent. The service itself makes the draw and sends the emails, so it holds the pairs. | [its Office Secret Santa page](https://www.secretsantaorganizer.com/en/office-secret-santa) |
 | Yule Circle (Gno.land) | Anyone who reads the chain or the public seed. Its README: "The matching is not cryptographically secret." | [Yule Circle README](https://github.com/elpinyeknom/yule-circle) |
-| **Urim** | **Nobody.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-mu.vercel.app/compare) |
+| **Urim** | **Nobody, unless all 3 shufflers team up.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-mu.vercel.app/compare) |
 
 ## What's next
 

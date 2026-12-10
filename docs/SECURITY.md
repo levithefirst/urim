@@ -2,7 +2,7 @@
 
 The short version of the promise, the Proof Line and the limits is in [`PROMISE.md`](PROMISE.md).
 
-Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom.
+Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 This page says, in plain words, who can learn what, and where the limits are. The protocol itself is in
 `docs/PROTOCOL.md`. Urim runs on the Gno.land **testnet** only.
 

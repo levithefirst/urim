@@ -1,6 +1,6 @@
 # Urim draw protocol
 
-Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom.
+Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 This page is the contract between the phones (`web/lib/protocol.ts`), the realm (`gno/r/urim`)
 and the reusable hat package (`gno/p/hat`). If the code and this page disagree, that is a bug.
 
@@ -8,7 +8,7 @@ and the reusable hat package (`gno/p/hat`). If the code and this page disagree, 
 
 Everyone's phone makes a secret ticket. Three people from the group, picked by the realm and not
 by the organiser, each shuffle the hat once, the way you'd pass a hat around a table. The realm
-arranges the shuffled tickets in one circle, so nobody can ever draw themselves. Then everyone
+arranges the shuffled tickets in one circle, so no one can ever draw themselves. Then everyone
 folds their name so only the person before them in the circle can open it, and the hat goes round
 once more. Each phone opens the one slip addressed to it.
 
@@ -78,7 +78,7 @@ Keys and boxes are libsodium: Ed25519 (`crypto_sign`), X25519 sealed boxes (`cry
 
 7. **Mix 2 → Reveal.** The shufflers peel and shuffle as before. After the last turn every item must
    start with a slot key from the circle, and each slot must get exactly one slip; otherwise the draw
-   is voided. The realm then holds n (slot, sealed slip) pairs that nobody can link to their senders,
+   is voided. The realm then holds n (slot, sealed slip) pairs that no one can link to their senders (unless all three shufflers collude),
    and the phase is `Revealed`. Each phone opens the one slip addressed to its slot, checks it came
    from the next slot in the circle (the signature by that slot key, which no shuffler has), and
    shows "You're buying for …". It then calls `Confirm`; when everyone has, the draw counts as

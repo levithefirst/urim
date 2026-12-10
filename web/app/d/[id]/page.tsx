@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const st = await drawState(id).catch(() => null);
   if (!st) return { title: "Urim draw" };
   const title = `Urim: Secret Santa for ${st.title}`;
-  const description = `${st.people.length} joined. Nobody can peek.${st.budget ? ` Budget ${st.budget}.` : ""}${st.date ? ` Exchange ${st.date}.` : ""}`;
+  const description = `${st.people.length} joined. The organiser can't peek.${st.budget ? ` Budget ${st.budget}.` : ""}${st.date ? ` Exchange ${st.date}.` : ""}`;
   return {
     title,
     description,

@@ -48,7 +48,7 @@ export default function Compare() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm font-semibold text-success">Names, phases and checks only. No pairing.</p>
+            <p className="mt-3 text-sm font-semibold text-success">Names, phases and checks only. Nobody can read the pairs, unless all 3 shufflers team up.</p>
           </Card>
         </div>
 

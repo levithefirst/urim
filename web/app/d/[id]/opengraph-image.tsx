@@ -1,4 +1,4 @@
-// The share card: "Urim: Secret Santa for Office Crew. 6 joined. Nobody can peek."
+// The share card: "Urim: Secret Santa for Office Crew. 6 joined. The organiser can't peek."
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 800, color: T.text, lineHeight: 1.05 }}>{`Secret Santa for ${group}`}</div>
-          <div style={{ display: "flex", fontSize: 44, color: T.text2 }}>{`${joined} Nobody can peek.`.trim()}</div>
+          <div style={{ display: "flex", fontSize: 44, color: T.text2 }}>{`${joined} The organiser can't peek.`.trim()}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, borderTop: `2px solid ${T.divider}`, paddingTop: 28 }}>
           <div style={{ display: "flex", background: T.accent, color: T.onAccent, fontSize: 32, fontWeight: 700, padding: "14px 28px", borderRadius: 16 }}>Tap to join</div>

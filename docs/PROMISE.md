@@ -5,9 +5,9 @@ change them all. Last checked 10 Dec 2026.
 
 ## The promise (one sentence)
 
-Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom.
+Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 
-Short form for a headline: *Secret Santa that nobody can peek at.*
+Short form for a headline: *Secret Santa the organiser can't peek at.*
 
 ## Built as
 
@@ -28,15 +28,22 @@ no wallet, no sign-up: a phone opens a link, and each phone shows only its own o
 
 | What Urim promises | What we don't claim |
 |---|---|
-| Nobody sees who gives to whom: not the organiser, not other members, not the chain page, not the relay. | If all 3 shufflers collude, they could learn the pairs. Any 2 cannot. |
+| Nobody can see who gives to whom, unless all 3 shufflers team up: not the organiser, not other members, not the chain page, not the relay. | If all 3 shufflers collude, they could learn the pairs. Any 2 cannot. |
 | A shuffler who tampers is caught by a phone, and the draw is called off for everyone, in public. | Urim detects tampering. It can't prove who cheated. |
 | Nobody draws themselves. The names form one circle. | With 3 people there is only one possible circle. Groups of 5+ get the full protection. |
 | The relay can't forge a move: the realm checks each person's own signature. | The relay can stall a draw. A stall ends in a public void, not a wrong result. |
 | Everything runs on a Gno.land realm you can read on gnoweb. | It runs on a testnet. The draws shown are our own test runs. |
 
+**Who gets blamed.** If a mix turn is bad (wrong count or size, a duplicate), the realm voids the draw itself.
+The "Why" line on gnoweb names the turn (for example "Mix1 turn 2"), and the People list on gnoweb marks which
+person is shuffler 2, so you can see whose turn it was. (The transaction's sender is the relay, which pays for
+every move, so the turn and the People list are what name the shuffler.) If a phone raises the void, for
+example "Bea: my slot is missing", the reason names the reporter, not the cheater. When a cheat keeps the
+hat's shape, nobody can be named.
+
 ## Who can see the pairs?
 
 See the table in the [README](../README.md#who-can-see-the-pairs). Sources are each tool's own pages.
-Urim: nobody.
+Urim: nobody, unless all 3 shufflers team up.
 
 More detail: [`SECURITY.md`](SECURITY.md), [`PROTOCOL.md`](PROTOCOL.md).

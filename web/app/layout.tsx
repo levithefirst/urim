@@ -6,14 +6,14 @@ export function generateMetadata(): Metadata {
   const { origin } = publicConfig();
   return {
     metadataBase: new URL(origin),
-    title: "Urim: Secret Santa nobody can peek at",
-    description: "Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom.",
+    title: "Urim: Secret Santa the organiser can't peek at",
+    description: "Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.",
     applicationName: "Urim",
     manifest: "/site.webmanifest",
     openGraph: {
       siteName: "Urim",
       type: "website",
-      images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "Urim: Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom." }],
+      images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "Urim: Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up." }],
     },
     twitter: {
       card: "summary_large_image",
