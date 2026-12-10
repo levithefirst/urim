@@ -4,7 +4,7 @@ import { Replay, type Phase } from "@/components/Replay";
 import { DemoSeat } from "@/components/DemoSeat";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { publicConfig } from "@/lib/config";
-import { JUDGE_DRAWS, gnowebDraw, restartStatus, tryPublicDraw, type PublicDraw } from "@/lib/judges";
+import { JUDGE_DRAWS, gnowebDraw, counterText, liveCounter, restartNote, tryPublicDraw, type PublicDraw } from "@/lib/judges";
 
 export const dynamic = "force-dynamic";
 
@@ -164,11 +164,11 @@ function Links({ id }: { id: number }) {
 }
 
 async function RigView() {
-  const [a, b] = await Promise.all([tryPublicDraw(JUDGE_DRAWS.voided), tryPublicDraw(JUDGE_DRAWS.restart)]);
+  const [a, b, counter] = await Promise.all([tryPublicDraw(JUDGE_DRAWS.voided), tryPublicDraw(JUDGE_DRAWS.restart), liveCounter()]);
   const v = a.draw;
   const r = b.draw;
   const n = v?.names.length ?? 6;
-  const steps: { title: string; body: string; id?: number; link: string }[] = [
+  const steps: { title: string; body: string; id?: number; link: string; extra?: { id: number; label: string } }[] = [
     {
       title: "1. A test phone cheated",
       body: `In draw #${JUDGE_DRAWS.voided} we set one phone to cheat when it became a shuffler. It posted a hat that left one ticket out.`,
@@ -189,11 +189,10 @@ async function RigView() {
     },
     {
       title: "4. One tap restarted it",
-      body: r
-        ? `The same ${r.names.length} people rejoined as draw #${r.id}, which is ${restartStatus(r)}. This line reads the chain live.`
-        : `One tap restarted it as draw #${JUDGE_DRAWS.restart}.`,
+      body: r ? restartNote(r, JUDGE_DRAWS.full) : `One tap restarted it as draw #${JUDGE_DRAWS.restart}.`,
       id: JUDGE_DRAWS.restart,
       link: `Draw #${JUDGE_DRAWS.restart} on gnoweb`,
+      extra: { id: JUDGE_DRAWS.full, label: `Draw #${JUDGE_DRAWS.full}, a full run to reveal, on gnoweb` },
     },
   ];
   const settled = r && (r.phase === "Voided" || (r.phase === "Revealed" && r.completed));
@@ -212,6 +211,13 @@ async function RigView() {
                   {s.link}
                 </a>
               </p>
+              {s.extra && (
+                <p className="mt-1 text-sm">
+                  <a className="text-accent-text underline underline-offset-4" href={gnowebDraw(s.extra.id)} target="_blank" rel="noopener noreferrer">
+                    {s.extra.label}
+                  </a>
+                </p>
+              )}
             </Card>
           </li>
         ))}
@@ -219,7 +225,7 @@ async function RigView() {
       <Card>
         <h2 className="text-lg font-semibold">What this shows</h2>
         <p className="mt-1 text-sm">
-          Urim detects tampering and cancels the draw for everyone. It cannot prove which phone cheated. Counter so far: 1 draw completed, 6 people, 1 voided.
+          Urim detects tampering and cancels the draw for everyone. It cannot prove which phone cheated. {`Counter so far (read live from the realm): ${counterText(counter)}.`}
         </p>
       </Card>
     </>

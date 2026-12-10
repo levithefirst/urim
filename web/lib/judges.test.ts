@@ -1,15 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { restartStatus, type PublicDraw } from "./judges";
+import { counterText, restartNote, type PublicDraw } from "./judges";
 
 const draw = (o: Partial<PublicDraw>): PublicDraw => ({
   id: 3, title: "Office Crew", budget: "", date: "", phase: "Join", completed: false, opened: 0, reason: "", next: 0,
-  names: ["Ada", "Bea", "Cai", "Dov", "Eli", "Fay"], organiser: "Ada", shufflers: [], fingerprints: [], ...o,
+  names: ["Ada", "Bea", "Cai", "Dov", "Eli", "Fay"], organiser: "Ada", shufflers: [], fingerprints: [], deadline: 0, ...o,
 });
 
-test("the restarted draw's status follows the chain", () => {
-  assert.equal(restartStatus(draw({})), "waiting in the lobby");
-  assert.equal(restartStatus(draw({ phase: "Mix1" })), "in progress (Mix1)");
-  assert.equal(restartStatus(draw({ phase: "Revealed", completed: true, opened: 6 })), "finished, 6 of 6 slips opened");
-  assert.equal(restartStatus(draw({ phase: "Voided" })), "called off too");
+test("the restart note says it cannot finish, then that it expired, from live data", () => {
+  const live = restartNote(draw({ deadline: 1798067439 }), 4);
+  assert.match(live, /joined by test phones whose keys were thrown away after the run, so it can't finish; it expires on its own on 24 Dec\. See draw #4/);
+  assert.match(restartNote(draw({ phase: "Voided", reason: "Mix1 turn 1: step timed out", deadline: 1798067439 }), 4), /expired on its own on 24 Dec/);
+  assert.match(restartNote(draw({ phase: "Voided", reason: "Bea: my slot is missing" }), 4), /called off/);
+  assert.match(restartNote(draw({ phase: "Revealed", completed: true, opened: 6 }), 4), /finished: 6 of 6/);
+});
+
+test("the counter text follows the chain and falls back when it is unreadable", () => {
+  assert.equal(counterText({ completed: 2, people: 10, voided: 1 }), "2 draws completed, 10 people, 1 voided");
+  assert.equal(counterText(null), "1 draw completed, 6 people, 1 voided");
 });
