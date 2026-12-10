@@ -2,11 +2,15 @@
 
 **Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom.**
 
-Send a link to the group chat. Everyone opens it on their phone, types their name and taps Join. The
-organiser taps Draw. About two minutes later each phone shows one name: the person it is buying for. No
-app, no wallet, no sign-up. The draw runs on a Gno.land realm, which checks every move itself.
+Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
-**Judges: [see a finished draw in 10 seconds, no login](https://urim-mu.vercel.app/judges)** · [5-minute verify path](JUDGES.md)
+**Proof Line:** 1 draw completed · 6 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
+
+**[See a finished draw in 10 seconds, no login](https://urim-mu.vercel.app/judges)** · [Verify it on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md)
+
+Send a link to the group chat. Everyone opens it on their phone, types their name and taps Join. The
+organiser taps Draw. About two minutes later each phone shows one name: the person it is buying for. The
+draw runs on a Gno.land realm, which checks every move itself.
 
 <p><img src="web/public/brand/logo.svg" alt="Urim logo" width="96"></p>
 
@@ -24,11 +28,13 @@ Official demo video: coming soon
 |---|---|
 | Web app | https://urim-mu.vercel.app |
 | Realm `r/urim` on gnoweb (open draws + public counter) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0 |
-| A finished draw on gnoweb | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 |
+| A finished draw on gnoweb (draw #1 "Office Crew", 6 people) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 |
+| The cheat run: voided draw #2, restarted as draw #3 | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2 · https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3 |
+| Judges replay · cheat story · comparison | https://urim-mu.vercel.app/judges · https://urim-mu.vercel.app/judges?view=rig · https://urim-mu.vercel.app/compare |
 | Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 | Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
-| Usage so far (from the realm's counter) | 1 draw completed · 6 people · 1 voided |
+| Usage so far (from the realm's counter) | 1 draw completed · 6 people · 1 voided. All our own test runs. |
 
 ## Why you can trust it
 
@@ -41,6 +47,16 @@ Official demo video: coming soon
   If anything is off, the draw is called off for everyone, in public, and nobody learns a pairing.
 - **Every move is signed by the person who made it.** The realm checks each signature itself, so the relay
   that pays for transactions cannot fake anyone's move.
+
+## What Urim promises, and what we don't claim
+
+| What Urim promises | What we don't claim |
+|---|---|
+| Nobody sees who gives to whom: not the organiser, not other members, not the chain page, not the relay. Each phone opens only its own slip. | If all 3 shufflers collude, they could learn the pairs. Any 2 cannot. |
+| A shuffler who tampers with the hat is caught by a phone, and the draw is called off for everyone, in public. | Urim detects tampering. It can't prove who cheated. |
+| Nobody draws themselves. The names form one circle. | With 3 people there is only one possible circle, so each can work out the rest. Groups of 5+ get the full protection. |
+| The relay can't forge a move. The realm checks each person's own signature. | The relay can stall a draw by refusing or delaying calls. A stall ends in a public void, not a wrong result. |
+| Everything runs on a Gno.land realm you can read on gnoweb. | It runs on a testnet. The draws shown are our own test runs, not real users. |
 
 ## How it works
 
@@ -71,19 +87,12 @@ Code: [`gno/p/hat`](gno/p/hat) (pure package: state machine, deadlines, shuffler
 [`gno/r/urim`](gno/r/urim) (realm: storage, signatures, nonces, Render), [`gno/r/rolecall`](gno/r/rolecall)
 (another realm using `p/hat` to deal secret Werewolf roles), [`web/`](web) (Next.js app and relay).
 
-## Limits, honestly
+## More limits, honestly
 
-- **If all three shufflers collude, they learn the pairings.** Any two cannot.
-- **Tamper-evident, not tamper-proof.** Tampering is caught and voids the draw, but when the cheat keeps the
-  hat's shape there is no proof of who did it.
 - **Phones must stay open during their turn.** A live draw takes about 2 minutes with everyone present. The
   async mode lets each step take up to a day and shows a WhatsApp nudge for whoever is missing; a step that
   runs out of time voids the draw, and one tap restarts it with the same people.
 - **Anyone in the draw can call it off** by claiming their ticket is missing. That cancels; it never reveals.
-- **The relay pays gas and submits user-signed messages.** It cannot forge anything, because the realm checks
-  each person's own signature, and it learns nothing the chain does not already show.
-- **Three people** have only one possible circle, so each can work out the rest. Groups of 5+ get the full
-  protection.
 
 More in [`docs/SECURITY.md`](docs/SECURITY.md).
 
@@ -93,6 +102,29 @@ ZKretSanta (Devpost, 2023) was a command-line protocol with zero-knowledge circu
 no ZK maths, no wallet and no install: it is a WhatsApp link that works on any phone. The realm checks every
 signature itself, the gnoweb page shows the live state, and the shuffle is a reusable `p/hat` package.
 `r/rolecall` shows the same package is useful beyond Christmas.
+
+## Who can see the pairs?
+
+As of 10 Dec 2026, from each tool's own pages. Check them yourself.
+
+| Tool | Who can see who has whom | Source |
+|---|---|---|
+| DrawNames | The organiser: Manage settings, then "View drawn names". | [DrawNames help](https://www.drawnames.com/help) |
+| Elfster | The organiser and any assistant: "Show All Draws". | [Elfster help](https://help.elfster.com/en/articles/11500522-how-do-i-see-who-someone-or-everyone-drew) |
+| Secret Santa Organizer | It says the organiser can't see assignments after the emails are sent. The service itself makes the draw and sends the emails, so it holds the pairs. | [its Office Secret Santa page](https://www.secretsantaorganizer.com/en/office-secret-santa) |
+| Yule Circle (Gno.land) | Anyone who reads the chain or the public seed. Its README: "The matching is not cryptographically secret." | [Yule Circle README](https://github.com/elpinyeknom/yule-circle) |
+| **Urim** | **Nobody.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-mu.vercel.app/compare) |
+
+## What's next
+
+Ideas, not promises. None of this is built.
+
+- **Fewer people to trust.** Today 3 colluding shufflers could learn the pairs. More shufflers, or a threshold
+  design, would make collusion harder.
+- **Name the cheater.** Today a void shows that someone tampered, not who. Signed shuffle proofs could change that.
+- **More than one relay**, so no single relay can stall a draw.
+- **Exclusions**, such as partners who should not draw each other.
+- **An independent security review** before anyone trusts it with more than a test run.
 
 ## What the relay can and cannot do
 
@@ -117,6 +149,29 @@ make chain    # terminal 1: gnodev with p/hat, r/urim, r/rolecall and a funded t
 make web      # terminal 2: the app on port 3000 (open the forwarded port on your phone)
 make draw6    # terminal 3: a scripted 6-person draw through the relay, checked from chain state
 ```
+
+### Setup outside Codespaces
+
+You need `git`, `make` (the commands below are `make` targets), Node 22, Go 1.25.9, and the gno v1.8.0
+**source tree**, because `gnodev` finds the standard library through `GNOROOT`.
+
+```sh
+# 1. The gno toolchain, built from source at v1.8.0 (installs gno, gnokey, gnodev to ~/.gno/bin,
+#    and keeps the source in ~/.gno/src)
+curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh \
+  | sh -s -- --from-source --version v1.8.0
+export PATH="$PATH:$HOME/.gno/bin"
+export GNOROOT="$HOME/.gno/src"      # needed by gnodev
+
+# 2. This repository's web and e2e dependencies
+(cd web && npm ci)
+(cd e2e && npm ci && npx playwright install chromium)
+
+# 3. Check it
+make test                            # Gno unit tests and filetests
+```
+
+Then run the three commands above. If `make test` says it cannot find the standard library, `GNOROOT` is not set.
 
 gnoweb for the local chain is on port 8888 (`/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/urim`). To try it by
 hand, open port 3000 in six browser tabs or phones, create a draw in one, and join from the others.

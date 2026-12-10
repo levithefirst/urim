@@ -9,4 +9,4 @@ export PATH="$PATH:$HOME/.gno/bin"
 gno version || true
 (cd web && npm ci)
 (cd e2e && npm ci && npx playwright install --with-deps chromium)
-echo "Ready. Run: make dev"
+echo "Ready. Run: make chain (terminal 1), then make web (terminal 2)."

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E_START=1 boots gnodev and the web app itself (CI); otherwise run `make dev` first.
+// E2E_START=1 boots gnodev and the web app itself (CI); otherwise run `make chain` and `make web` first.
 export default defineConfig({
   testDir: "./tests",
   timeout: 5 * 60_000,

@@ -3,7 +3,7 @@ GNO ?= gno
 GNODEV ?= gnodev
 GNOKEY ?= gnokey
 
-.PHONY: test test-gno lint-gno dev chain web e2e vectors draw6 fmt
+.PHONY: test test-gno lint-gno chain web e2e vectors draw6 fmt
 
 ## Run every Gno unit test and filetest.
 test: test-gno
@@ -21,14 +21,10 @@ fmt:
 chain:
 	scripts/gnodev.sh
 
-## Local chain + web app together (open :3000).
-dev:
-	scripts/dev.sh
-
 web:
 	cd web && npm run dev
 
-## Playwright: 6 browser contexts = 6 friends. Needs `make dev` running, or set E2E_START=1.
+## Playwright: 6 browser contexts = 6 friends. Needs `make chain` and `make web` running, or set E2E_START=1.
 e2e:
 	cd e2e && npx playwright test --trace off
 
