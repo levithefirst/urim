@@ -6,6 +6,8 @@ Send a link to the group chat. Everyone opens it on their phone, types their nam
 organiser taps Draw. About two minutes later each phone shows one name: the person it is buying for. No
 app, no wallet, no sign-up. The draw runs on a Gno.land realm, which checks every move itself.
 
+**Judges: [see a finished draw in 10 seconds, no login](https://urim-mu.vercel.app/judges)** · [5-minute verify path](JUDGES.md)
+
 <p><img src="web/public/brand/logo.svg" alt="Urim logo" width="96"></p>
 
 ![Six phones run a draw: create, join, shuffle three times, check, fold, shuffle again, reveal. Each phone ends on a different name, in one circle.](docs/media/draw-6-phones.gif)

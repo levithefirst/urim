@@ -1,4 +1,4 @@
-import { Header } from "@/components/ui";
+import { Header, LinkButton } from "@/components/ui";
 import { CreateForm } from "@/components/CreateForm";
 import { MyDraws } from "@/components/MyDraws";
 
@@ -12,6 +12,9 @@ export default function Home() {
           <p className="mt-2 text-base text-text-2">
             Draw names online so nobody, not even the organiser, can peek or rig who gets whom. No app, no wallet, no sign-up: send the link to your group.
           </p>
+          <div className="mt-3">
+            <LinkButton href="/judges">Judges: see a finished draw in 10 seconds</LinkButton>
+          </div>
         </div>
         <CreateForm />
         <MyDraws />
