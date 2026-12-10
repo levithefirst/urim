@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Header, Card, LinkButton } from "@/components/ui";
 import { Replay, type Phase } from "@/components/Replay";
+import { DemoSeat } from "@/components/DemoSeat";
+import { publicConfig } from "@/lib/config";
 import { JUDGE_DRAWS, gnowebDraw, tryPublicDraw, type PublicDraw } from "@/lib/judges";
 
 export const dynamic = "force-dynamic";
@@ -113,13 +115,15 @@ async function ReplayView({ id }: { id: number }) {
         </p>
       </Card>
 
+      <DemoSeat config={publicConfig()} />
+
       <Card>
-        <h2 className="text-lg font-semibold">What one seat saw</h2>
+        <h2 className="text-lg font-semibold">Draw #{draw.id}: one seat&apos;s slip stays private</h2>
         <p className="mt-1 text-sm text-text-2">
-          Seat: <strong className="text-text">{seat}</strong>, an ordinary member (not the organiser, not a shuffler). Rebuilt from the protocol and the chain.
+          Seat: <strong className="text-text">{seat}</strong>, an ordinary member (not the organiser, not a shuffler). This replay cannot show a name, because the key to each slip lives only on that phone.
         </p>
         <div className="mt-3 rounded-2xl border border-border-subtle bg-surface-2 p-4 text-center">
-          <p className="text-sm font-medium text-text-2">You&apos;re buying for</p>
+          <p className="text-sm font-medium text-text-2">What {seat}&apos;s phone showed, hidden here</p>
           <p className="mt-1 select-none text-3xl font-bold tracking-widest text-text-2" aria-label="hidden name" data-testid="judges-seat-name">
             ▇▇▇▇▇
           </p>
