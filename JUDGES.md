@@ -18,6 +18,12 @@ our own test runs.
 2. Open the link in two more browser tabs or phones and join with different names. You need at least 3 people.
 3. In the first tab, tap **Draw names**. Each tab ends on a different name. Each name is that phone's own.
 
+## Is `p/hat` reusable?
+
+Yes. A second realm, `r/rolecall`, imports the same `p/hat` package to deal secret Werewolf roles.
+[Rolecall game 1](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0:1) is revealed with 4 players on Onyx: gnoweb lists the roles by slot fingerprint, and each
+phone finds its own. It is a test run, like the draws above.
+
 ## The demo seat (a real name on screen)
 
 Draw #1 cannot show a name, because each slip opens only with a key that lives on one phone. So `/judges` can

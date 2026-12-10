@@ -33,6 +33,7 @@ Official demo video: coming soon
 | Judges replay · cheat story · comparison | https://urim-mu.vercel.app/judges · https://urim-mu.vercel.app/judges?view=rig · https://urim-mu.vercel.app/compare |
 | Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
+| Proof `p/hat` is reusable: `r/rolecall` game 1, revealed, 4 players | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0:1 |
 | Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
 | Usage so far (from the realm's counter) | 1 draw completed · 6 people · 1 voided. All our own test runs. |
 
