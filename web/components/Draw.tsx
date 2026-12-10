@@ -131,6 +131,13 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
           <p>This draw has already started. Only the {st.people.length} people who joined can take part.</p>
         </Card>
       )}
+      {st.phase !== "Join" && !joined && (
+        <p className="text-center text-sm">
+          <a className="text-accent-text underline underline-offset-4" href={`/judges?draw=${st.id}`}>
+            See how this draw played out
+          </a>
+        </p>
+      )}
 
       {st.phase === "Join" && joined && (
         <WaitingRoom st={st} me={me} isOrganiser={isOrganiser} ticket={ticket!} shareText={shareText} onLocked={refresh} />

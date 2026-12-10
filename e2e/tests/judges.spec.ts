@@ -66,3 +66,11 @@ test("the homepage hero links to /judges", async ({ page }) => {
   await page.getByRole("link", { name: /Judges: see a finished draw/ }).click();
   await expect(page).toHaveURL(/\/judges$/);
 });
+
+test("a logged-out visitor to a finished draw can see how it played out", async ({ page }) => {
+  const id = await finishedDraw(page);
+  await page.goto(`/d/${id}`);
+  await page.getByRole("link", { name: "See how this draw played out" }).click();
+  await expect(page).toHaveURL(new RegExp(`/judges\\?draw=${id}$`));
+  await expect(page.getByTestId("judges-result")).toContainText(/finished/);
+});
