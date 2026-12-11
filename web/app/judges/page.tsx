@@ -81,7 +81,7 @@ function phasesFor(d: PublicDraw): Phase[] {
     { name: "4. Shuffle", plain: "Each shuffler peels one layer, shuffles and posts. The realm checks every turn.", chain: "3 turns, each checked for count and size" },
     { name: "5. Check", plain: "Each phone confirms its own ticket made it into the circle, or calls the draw off.", chain: d.phase === "Voided" ? "this draw was voided" : "no void on chain, so every phone passed" },
     { name: "6. Fold", plain: "Each phone folds its name so only the ticket before it in the circle can open it.", chain: "folded slips posted, names unreadable" },
-    { name: "7. Shuffle again", plain: "The shufflers mix the folded slips once more. Now no one can tell who sent what.", chain: "3 more checked turns" },
+    { name: "7. Shuffle again", plain: "The shufflers mix the folded slips once more. Now nobody can tell who sent what, unless all 3 shufflers team up.", chain: "3 more checked turns" },
     { name: "8. Open", plain: "Each phone opens the one slip addressed to it and checks the signature.", chain: `${d.opened} of ${n} opened, completed: ${d.completed ? "yes" : "no"}` },
   ];
 }
@@ -96,6 +96,8 @@ async function ReplayView({ id }: { id: number }) {
   const seat = draw.names.find((nm) => nm !== draw.organiser && !draw.shufflers.includes(nm)) ?? draw.names[0];
   return (
     <>
+      <DemoSeat config={publicConfig()} />
+
       <Card>
         <p className="inline-block rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-text">Replay</p>
         <h2 className="mt-2 text-xl font-bold" data-testid="judges-result">
@@ -115,8 +117,6 @@ async function ReplayView({ id }: { id: number }) {
           The chain lists names, phases, counts and checks. It never lists who gives to whom. Nobody can read the pairs from it, unless all 3 shufflers team up.
         </p>
       </Card>
-
-      <DemoSeat config={publicConfig()} />
 
       <Card>
         <h2 className="text-lg font-semibold">Draw #{draw.id}: one seat&apos;s slip stays private</h2>

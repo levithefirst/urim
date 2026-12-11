@@ -115,6 +115,6 @@ export async function liveCounter(): Promise<{ completed: number; people: number
 
 export function counterText(c: { completed: number; people: number; voided: number } | null): string {
   // Fallback is the last count we verified by hand.
-  const x = c ?? { completed: 1, people: 6, voided: 1 };
+  const x = c ?? { completed: 2, people: 10, voided: 1 };
   return `${x.completed} ${x.completed === 1 ? "draw" : "draws"} completed, ${x.people} people, ${x.voided} voided`;
 }

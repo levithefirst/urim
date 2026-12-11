@@ -4,9 +4,9 @@
 
 Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
-**Proof Line:** 1 draw completed · 6 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
+**Proof Line:** 2 draws completed · 10 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
 
-**[See a finished draw in 10 seconds, no login](https://urim-mu.vercel.app/judges)** · [Verify it on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md)
+**[See a finished draw in 10 seconds, no login](https://urim-gno.vercel.app/judges)** · [Verify it on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md)
 
 Send a link to the group chat. Everyone opens it on their phone, types their name and taps Join. The
 organiser taps Draw. About two minutes later each phone shows one name: the person it is buying for. The
@@ -26,26 +26,26 @@ Official demo video: coming soon
 
 | What | Link |
 |---|---|
-| Web app | https://urim-mu.vercel.app |
+| Web app | https://urim-gno.vercel.app |
 | Realm `r/urim` on gnoweb (open draws + public counter) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0 |
 | A finished draw on gnoweb (draw #1 "Office Crew", 6 people) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 |
 | The cheat run: voided draw #2, restarted as draw #3 | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2 · https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3 |
-| Judges replay · cheat story · comparison | https://urim-mu.vercel.app/judges · https://urim-mu.vercel.app/judges?view=rig · https://urim-mu.vercel.app/compare |
+| Judges replay · cheat story · comparison | https://urim-gno.vercel.app/judges · https://urim-gno.vercel.app/judges?view=rig · https://urim-gno.vercel.app/compare |
 | Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 | Proof `p/hat` is reusable: `r/rolecall` game 1, revealed, 4 players | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0:1 |
 | Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
-| Usage so far (from the realm's counter) | 1 draw completed · 6 people · 1 voided. All our own test runs. |
+| Usage so far (from the realm's counter) | 2 draws completed · 10 people · 1 voided. All our own test runs. |
 
 ## Why you can trust it
 
-- **Nobody holds the list.** There is no server with the pairings, and the organiser never sees them. Each
-  phone only ever learns its own name.
+- **Nobody holds the list, unless all 3 shufflers team up.** There is no server with the pairings, and the
+  organiser never sees them. Each phone only ever learns its own name.
 - **The organiser can't rig it.** Three shufflers are picked by the realm from a seed every phone helped
   make, never by the organiser. In groups of five or more the organiser is never a shuffler.
 - **No one draws themselves.** The tickets are arranged in one circle, and each ticket gives to the next.
 - **Tampering shows.** Every phone checks that its own ticket made it through and that its slip is genuine.
-  If anything is off, the draw is called off for everyone, in public, and nobody learns a pairing.
+  If anything is off, the draw is called off for everyone, in public, and nobody learns a pairing (unless all 3 shufflers team up).
 - **Every move is signed by the person who made it.** The realm checks each signature itself, so the relay
   that pays for transactions cannot fake anyone's move.
 
@@ -121,7 +121,7 @@ As of 10 Dec 2026, from each tool's own pages. Check them yourself.
 | Elfster | The organiser and any assistant: "Show All Draws". | [Elfster help](https://help.elfster.com/en/articles/11500522-how-do-i-see-who-someone-or-everyone-drew) |
 | Secret Santa Organizer | It says the organiser can't see assignments after the emails are sent. The service itself makes the draw and sends the emails, so it holds the pairs. | [its Office Secret Santa page](https://www.secretsantaorganizer.com/en/office-secret-santa) |
 | Yule Circle (Gno.land) | Anyone who reads the chain or the public seed. Its README: "The matching is not cryptographically secret." | [Yule Circle README](https://github.com/elpinyeknom/yule-circle) |
-| **Urim** | **Nobody, unless all 3 shufflers team up.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-mu.vercel.app/compare) |
+| **Urim** | **Nobody, unless all 3 shufflers team up.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-gno.vercel.app/compare) |
 
 ## What's next
 

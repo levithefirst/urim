@@ -5,16 +5,16 @@ our own test runs.
 
 | Time | Do this | You should see |
 |---|---|---|
-| 10 s | Open **https://urim-mu.vercel.app/judges** | A labelled replay of draw #1 "Office Crew": 6 people, 6 slips opened, revealed 57.7 s after Draw. Phases and checks, with no pairing. If the demo seat is published, also a labelled "Demo seat" showing a real "You're buying for" name from a separate test draw. |
+| 10 s | Open **https://urim-gno.vercel.app/judges** | A labelled replay of draw #1 "Office Crew": 6 people, 6 slips opened, revealed 57.7 s after Draw. Phases and checks, with no pairing. If the demo seat is published, also a labelled "Demo seat" showing a real "You're buying for" name from a separate test draw. |
 | 30 s | Tap **Draw #1 on gnoweb**, or open [the draw on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) | The chain's own page for the same draw: the same six names, phase, turns done, slot fingerprints. Names and checks only. It never says who gives to whom. |
-| 1 min | Open **https://urim-mu.vercel.app/judges?view=rig** | A cheat attempt refused, in four steps: a test phone cheated, a phone noticed, the draw was voided, one tap restarted it. |
+| 1 min | Open **https://urim-gno.vercel.app/judges?view=rig** | A cheat attempt refused, in four steps: a test phone cheated, a phone noticed, the draw was voided, one tap restarted it. |
 | 1 min | Open the [voided draw #2](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2) and the [restart, draw #3](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3) | #2 says Voided with the reason on chain. #3 is the fresh draw with the same six names. |
-| 1 min | Open [the realm page](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0) | The counter: 1 draw completed, 6 people, 1 voided. |
-| 1 min | Open **https://urim-mu.vercel.app/compare** | The same six names in two columns. A public-seed draw (anyone can read who gives to whom) next to Urim draw #1 (names, phases and checks only). |
+| 1 min | Open [the realm page](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0) | The counter: 2 draws completed, 10 people, 1 voided. |
+| 1 min | Open **https://urim-gno.vercel.app/compare** | The same six names in two columns. A public-seed draw (anyone can read who gives to whom) next to Urim draw #1 (names, phases and checks only). |
 
 ## Try it yourself (2 minutes, optional)
 
-1. Open https://urim-mu.vercel.app on your phone. Fill in a group name and your name. Tap **Create draw and get the link**.
+1. Open https://urim-gno.vercel.app on your phone. Fill in a group name and your name. Tap **Create draw and get the link**.
 2. Open the link in two more browser tabs or phones and join with different names. You need at least 3 people.
 3. In the first tab, tap **Draw names**. Each tab ends on a different name. Each name is that phone's own.
 

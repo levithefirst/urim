@@ -16,11 +16,11 @@ no wallet, no sign-up: a phone opens a link, and each phone shows only its own o
 
 ## Proof Line
 
-1 draw completed · 6 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
+2 draws completed · 10 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
 
-- Draw #1 "Office Crew": 6 people, revealed 57.7 s after Draw. [On gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [replay](https://urim-mu.vercel.app/judges)
-- Cheat run: draw #2 was voided, then restarted as draw #3. [#2](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2) · [#3](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3) · [story](https://urim-mu.vercel.app/judges?view=rig)
-- The realm's own counter reads: 1 draw completed, 6 people, 1 voided.
+- Draw #1 "Office Crew": 6 people, revealed 57.7 s after Draw. [On gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [replay](https://urim-gno.vercel.app/judges)
+- Cheat run: draw #2 was voided, then restarted as draw #3. [#2](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2) · [#3](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3) · [story](https://urim-gno.vercel.app/judges?view=rig)
+- The realm's own counter reads: 2 draws completed, 10 people, 1 voided.
 
 "1 cheat caught" means the one voided draw above, which we staged on purpose.
 
