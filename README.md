@@ -29,6 +29,7 @@ Official demo video: coming soon
 | Web app | https://urim-gno.vercel.app |
 | Realm `r/urim` on gnoweb (open draws + public counter) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0 |
 | A finished draw on gnoweb (draw #1 "Office Crew", 6 people) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 |
+| Open draws #3 and #5 on gnoweb | Earlier test runs, seat keys discarded. They expire on their own on Dec 23 to 25 and do not affect the completed counter. |
 | The cheat run: voided draw #2, restarted as draw #3 | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2 · https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3 |
 | Judges replay · cheat story · comparison | https://urim-gno.vercel.app/judges · https://urim-gno.vercel.app/judges?view=rig · https://urim-gno.vercel.app/compare |
 | Package `p/hat` | https://onyx.testnets.gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |

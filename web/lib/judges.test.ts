@@ -8,11 +8,11 @@ const draw = (o: Partial<PublicDraw>): PublicDraw => ({
 });
 
 test("the restart note says it cannot finish, then that it expired, from live data", () => {
-  const live = restartNote(draw({ deadline: 1798067439 }), 4);
-  assert.match(live, /joined by test phones whose keys were thrown away after the run, so it can't finish; it expires on its own on 24 Dec\. See draw #4/);
-  assert.match(restartNote(draw({ phase: "Voided", reason: "Mix1 turn 1: step timed out", deadline: 1798067439 }), 4), /expired on its own on 24 Dec/);
-  assert.match(restartNote(draw({ phase: "Voided", reason: "Bea: my slot is missing" }), 4), /called off/);
-  assert.match(restartNote(draw({ phase: "Revealed", completed: true, opened: 6 }), 4), /finished: 6 of 6/);
+  const live = restartNote(draw({ deadline: 1798067439 }), 6);
+  assert.match(live, /joined by test phones whose keys were thrown away after the run, so it can't finish; it expires on its own on 24 Dec\. See draw #6/);
+  assert.match(restartNote(draw({ phase: "Voided", reason: "Mix1 turn 1: step timed out", deadline: 1798067439 }), 6), /expired on its own on 24 Dec/);
+  assert.match(restartNote(draw({ phase: "Voided", reason: "Bea: my slot is missing" }), 6), /called off/);
+  assert.match(restartNote(draw({ phase: "Revealed", completed: true, opened: 6 }), 6), /finished: 6 of 6/);
 });
 
 test("the counter text follows the chain and falls back when it is unreadable", () => {

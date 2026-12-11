@@ -26,6 +26,8 @@ phone finds its own. It is a test run, like the draws above.
 
 ## The demo seat (a real name on screen)
 
+Open draws #3 and #5 on gnoweb are earlier test runs whose seat keys were discarded. They expire on their own on Dec 23 to 25 and do not affect the completed counter.
+
 Draw #1 cannot show a name, because each slip opens only with a key that lives on one phone. So `/judges` can
 also open **one seat of a separate test draw, "Judge Demo"**, whose key is published on purpose. It is labelled
 "Demo seat" on the page, and your browser opens the slip from chain data to show "You're buying for <name>".

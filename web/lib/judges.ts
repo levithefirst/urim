@@ -84,7 +84,7 @@ export const JUDGE_DRAWS = {
   replay: Number(process.env.JUDGES_REPLAY_DRAW) || 1,
   voided: Number(process.env.JUDGES_VOID_DRAW) || 2,
   restart: Number(process.env.JUDGES_RESTART_DRAW) || 3,
-  full: Number(process.env.JUDGES_FULL_DRAW) || 4, // a full run to reveal (the Judge Demo draw)
+  full: Number(process.env.JUDGES_FULL_DRAW) || 6, // a full run to reveal (the Judge Demo draw)
   seconds: "57.7",
 };
 
