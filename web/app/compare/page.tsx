@@ -20,7 +20,7 @@ export default function Compare() {
       <main className="flex min-w-0 flex-1 flex-col gap-4">
         <div>
           <p className="text-sm font-medium text-accent-text">Compare</p>
-          <h1 className="text-2xl font-bold leading-tight">Same six names, two kinds of draw</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-[.95]">Same six names, two kinds of draw</h1>
           <p className="mt-1 text-sm text-text-2">Left: what anyone can read when the draw comes from a public seed. Right: what the chain shows for Urim draw #1.</p>
         </div>
 

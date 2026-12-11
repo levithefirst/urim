@@ -113,7 +113,7 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
     <main className="flex flex-1 flex-col gap-4" data-phase={st.phase}>
       <div>
         <p className="text-sm font-medium text-accent-text">Secret Santa · draw #{st.id}</p>
-        <h1 className="text-2xl font-bold leading-tight">{st.title}</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight">{st.title}</h1>
         <p className="mt-1 text-sm text-text-2">
           {[st.budget && `Budget ${st.budget}`, st.date && `Exchange ${st.date}`, st.live ? "Live draw" : "Over a few days"].filter(Boolean).join(" · ")}
         </p>

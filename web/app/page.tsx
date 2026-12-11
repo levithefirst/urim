@@ -1,32 +1,85 @@
-import { Header, LinkButton } from "@/components/ui";
+import Link from "next/link";
+import { Header } from "@/components/ui";
 import { CreateForm } from "@/components/CreateForm";
 import { MyDraws } from "@/components/MyDraws";
+
+// Illustration of Urim's own phone flow: the steps every phone runs in a real draw.
+function PhoneFlow() {
+  const steps = ["Ticket sealed on this phone", "Found in the circle after 3 shuffles", "One slip opened, signature checked"];
+  return (
+    <div className="relative mx-auto w-[248px] sm:w-[300px]" aria-label="Illustration: what each phone sees in a Urim draw" role="img">
+      <div className="phone">
+        <div className="phone-screen px-4 pb-5 pt-7 sm:px-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-accent-text">Your slip</p>
+          <p className="font-display mt-1 text-xl font-extrabold leading-tight text-text sm:text-2xl">You&apos;re buying for</p>
+          <div className="slip-paper float-slip mt-3 rounded-2xl px-4 py-4 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[.14em] opacity-60">opens only here</p>
+            <p className="font-display mt-1 select-none text-3xl font-extrabold tracking-[.2em] opacity-80">▇▇▇▇</p>
+            <div className="mx-auto mt-2 h-px w-4/5 border-t border-dashed border-current opacity-30" />
+          </div>
+          <ul className="mt-4 flex flex-col gap-2 text-[13px] text-text">
+            {steps.map((s) => (
+              <li key={s} className="flex items-start gap-2"><span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-success text-[10px] font-bold text-white">✓</span>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="glass lift float-chip absolute -left-14 bottom-10 hidden rounded-2xl border border-white/60 px-3 py-2 text-xs font-semibold text-text sm:block">
+        3 shufflers · picked by the chain
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex flex-1 flex-col gap-5">
-        <div>
-          <h1 className="text-3xl font-bold leading-tight text-text">Secret Santa the organiser can't peek at.</h1>
-          <p className="mt-2 text-base text-text-2">
-            Draw names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up. No app, no wallet, no sign-up: send the link to your group.
-          </p>
-          <div className="mt-3">
-            <LinkButton href="/judges">Judges: see a finished draw in 10 seconds</LinkButton>
+      <main className="wide flex flex-1 flex-col gap-16">
+        <section className="grid items-center gap-8 pt-2 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:pt-10">
+          <div className="text-center lg:text-left">
+            <p className="glass inline-flex items-center gap-2 rounded-full border border-white/60 px-3 py-1.5 text-xs font-semibold text-text sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" /> Nobody holds the list, unless all 3 shufflers team up
+            </p>
+            <h1 className="font-display mt-4 text-[44px] font-extrabold leading-[.95] text-text sm:text-7xl lg:text-[88px]">
+              Secret Santa the organiser can&apos;t peek at.
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-base text-text-2 sm:text-lg lg:mx-0">
+              Draw names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up. No app, no wallet, no sign-up: send the link to your group.
+            </p>
+            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
+              <a href="#start" className="btn-primary press inline-flex min-h-12 w-full items-center justify-center rounded-full px-7 text-base font-semibold whitespace-nowrap text-on-accent sm:w-auto">Start a draw →</a>
+              <Link href="/judges" className="press inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border-subtle bg-surface px-6 text-base font-semibold text-text lift sm:w-auto sm:whitespace-nowrap">Judges: see a finished draw in 10 seconds</Link>
+            </div>
           </div>
-        </div>
-        <CreateForm />
-        <MyDraws />
-        <section className="text-sm text-text-2">
-          <h2 className="mb-1 font-semibold text-text">Why you can trust it</h2>
-          <p>
-            Every phone makes its own secret ticket. Three people picked by the chain, not by the organiser, each shuffle the hat once. Your phone checks its own ticket made it
-            through, so if anyone tampers, the draw is called off for everyone. Nobody can work out who got whom, unless all 3 shufflers team up.
-          </p>
+          <PhoneFlow />
+        </section>
+
+        <section id="start" className="mx-auto grid w-full max-w-5xl scroll-mt-24 items-start gap-8 lg:grid-cols-[1fr_1.1fr]">
+          <div className="lg:sticky lg:top-28">
+            <p className="text-sm font-semibold text-accent-text">Takes about two minutes</p>
+            <h2 className="font-display mt-1 text-4xl font-extrabold leading-none text-text sm:text-5xl">Start a draw, send one link.</h2>
+            <ol className="mt-6 flex flex-col divide-y divide-border-subtle border-y border-border-subtle" aria-label="Why you can trust it">
+              {[
+                ["01", "Every phone makes its own secret ticket."],
+                ["02", "Three people picked by the chain, not by the organiser, each shuffle the hat once."],
+                ["03", "Your phone checks its own ticket made it through, so if anyone tampers, the draw is called off for everyone."],
+                ["04", "Nobody can work out who got whom, unless all 3 shufflers team up."],
+              ].map(([n, t]) => (
+                <li key={n} className="flex gap-4 py-3.5 text-[15px] text-text"><span className="font-display w-8 shrink-0 text-lg font-extrabold text-accent-text tabular-nums">{n}</span>{t}</li>
+              ))}
+            </ol>
+          </div>
+          <div className="flex min-w-0 flex-col gap-5">
+            <CreateForm />
+            <MyDraws />
+          </div>
         </section>
       </main>
-      <footer className="mt-8 text-xs text-text-2">Runs on the Gno.land testnet. An independent project, not made by Gno.land.</footer>
+      <footer className="wide mt-16 flex flex-col items-center justify-between gap-2 border-t border-border-subtle pt-6 text-xs text-text-2 sm:flex-row">
+        <span>Runs on the Gno.land testnet. An independent project, not made by Gno.land.</span>
+        <span className="flex gap-4"><Link href="/judges" className="hover:text-text">For judges</Link><Link href="/compare" className="hover:text-text">Compare</Link></span>
+      </footer>
     </>
   );
 }

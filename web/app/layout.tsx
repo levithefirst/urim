@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Sky } from "@/components/ui";
+
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-display-face", display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-body", display: "swap" });
 import { publicConfig } from "@/lib/config";
 
 export function generateMetadata(): Metadata {
@@ -35,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FCF9FB" },
+    { media: "(prefers-color-scheme: light)", color: "#79C2F4" },
     { media: "(prefers-color-scheme: dark)", color: "#0F0C0E" },
   ],
 };
@@ -46,12 +51,13 @@ const themeScript = `try{var t=localStorage.getItem("urim:theme");if(t==="light"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh bg-bg text-text antialiased font-sans">
-        <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pb-8 pt-4">{children}</div>
+        <Sky />
+        <div className="shell mx-auto flex min-h-dvh max-w-6xl flex-col px-4 pb-8 pt-4 sm:px-6">{children}</div>
       </body>
     </html>
   );

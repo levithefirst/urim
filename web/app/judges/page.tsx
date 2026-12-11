@@ -26,7 +26,7 @@ export default async function Judges({ searchParams }: Props) {
       <main className="flex flex-1 flex-col gap-4">
         <div>
           <p className="text-sm font-medium text-accent-text">For judges · no login</p>
-          <h1 className="text-2xl font-bold leading-tight">{rig ? "A cheat attempt, refused" : "See a finished draw in 10 seconds"}</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-[.95]">{rig ? "A cheat attempt, refused" : "See a finished draw in 10 seconds"}</h1>
           <p className="mt-1 text-sm text-text-2">
             {rig
               ? "We made one test phone cheat on purpose. Here is what the chain did about it."

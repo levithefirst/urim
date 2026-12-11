@@ -22,7 +22,7 @@ export function ThemeSwitch() {
     else document.documentElement.dataset.theme = c;
   }
   return (
-    <button onClick={cycle} className="min-h-11 rounded-xl border border-border-subtle px-3 text-sm text-text-2 hover:bg-surface-2" aria-label={`${text[choice]} theme`}>
+    <button onClick={cycle} className="min-h-11 rounded-full bg-surface px-4 text-sm font-medium text-text-2 hover:text-text" aria-label={`${text[choice]} theme`}>
       {text[choice]}
     </button>
   );
