@@ -44,7 +44,7 @@ test.describe("with a demo file made by scripts/demo-draw", () => {
     const name = page.getByTestId("demo-receiver");
     await expect(name).toBeVisible({ timeout: 10_000 });
     const got = (await name.textContent())!.trim();
-    expect(["Mia", "Noa", "Oli", "Pia"]).toContain(got);
+    expect(["Mia", "Noa", "Oli", "Pia", "Quinn", "Remi"]).toContain(got);
     expect(got).not.toBe(demo.seat.name);
     await expect(page.getByTestId("demo-label")).toContainText("This key is published on purpose for this test draw only, so you can see what a phone sees.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);

@@ -4,7 +4,7 @@
 
 Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
-**Proof Line:** 2 draws completed · 10 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
+**Proof Line:** 3 draws completed · 16 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
 
 **[See a finished draw in 10 seconds, no login](https://urim-gno.vercel.app/judges)** · [Verify it on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md)
 
@@ -35,7 +35,7 @@ Official demo video: coming soon
 | Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 | Proof `p/hat` is reusable: `r/rolecall` game 1, revealed, 4 players | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0:1 |
 | Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
-| Usage so far (from the realm's counter) | 2 draws completed · 10 people · 1 voided. All our own test runs. |
+| Usage so far (from the realm's counter) | 3 draws completed · 16 people · 1 voided. All our own test runs. |
 
 ## Why you can trust it
 
