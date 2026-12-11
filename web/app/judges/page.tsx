@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Urim for judges: replay a finished draw",
-  description: "No login. A replay of a finished Urim draw, read live from the Onyx testnet, and the story of a cheat attempt being refused.",
+  description: "No login. Replay a finished Urim draw, read live from the Onyx testnet, then watch a cheat attempt get refused.",
 };
 
 type Props = { searchParams: Promise<{ view?: string; draw?: string }> };
@@ -26,11 +26,11 @@ export default async function Judges({ searchParams }: Props) {
       <main className="flex flex-1 flex-col gap-4">
         <div>
           <p className="text-sm font-medium text-accent-text">For judges · no login</p>
-          <h1 className="font-display text-4xl font-extrabold leading-[.95]">{rig ? "A cheat attempt, refused" : "See a finished draw in 10 seconds"}</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-[.95]">{rig ? "We made a phone cheat. The draw was called off." : "See a finished draw in 10 seconds"}</h1>
           <p className="mt-1 text-sm text-text-2">
             {rig
-              ? "We made one test phone cheat on purpose. Here is what the chain did about it."
-              : "This is a replay of our own test draw, read live from the Onyx testnet. It is not a live draw."}
+              ? "One test phone cheated on purpose. Here is what the chain did."
+              : "A replay of our own test draw, read live from the Onyx testnet. Not a live draw."}
           </p>
         </div>
         <nav aria-label="Judges views" className="grid grid-cols-2 gap-2">
@@ -44,7 +44,7 @@ export default async function Judges({ searchParams }: Props) {
         {rig ? <RigView /> : <ReplayView id={replayId} />}
         <p className="text-center text-sm text-text-2">
           <a className="text-accent-text underline underline-offset-4" href="/compare">
-            How Urim differs from other Secret Santa tools
+            Compare Urim with a public-seed draw
           </a>
         </p>
         <p className="text-xs text-text-2">These are our own test runs on the Onyx testnet. The names are test names.</p>
@@ -57,7 +57,7 @@ function Down() {
   return (
     <Card>
       <p className="font-semibold">The chain did not answer just now.</p>
-      <p className="mt-1 text-sm text-text-2">Reload in a few seconds. The draw itself is unaffected, and you can read it on gnoweb below.</p>
+      <p className="mt-1 text-sm text-text-2">Reload in a few seconds. The draw is unaffected, and you can read it on gnoweb below.</p>
     </Card>
   );
 }
@@ -76,7 +76,7 @@ function phasesFor(d: PublicDraw): Phase[] {
   const sh = d.shufflers.join(", ") || "three people";
   return [
     { name: "1. Join", plain: "Each phone makes its own keys and joins with a name. No sign-up.", chain: `${n} names: ${d.names.join(", ")}` },
-    { name: "2. Lock", plain: "The organiser taps Draw. The realm picks three shufflers from a seed everyone helped make.", chain: `shufflers ${sh}${d.shufflers.includes(d.organiser) ? "" : `, not the organiser (${d.organiser})`}` },
+    { name: "2. Lock", plain: "The organiser taps Draw. The chain picks three shufflers from a seed everyone helped make.", chain: `shufflers ${sh}${d.shufflers.includes(d.organiser) ? "" : `, not the organiser (${d.organiser})`}` },
     { name: "3. Seal", plain: "Each phone makes a fresh ticket and seals it so only the shufflers can peel it.", chain: `${d.fingerprints.length} ticket fingerprints` },
     { name: "4. Shuffle", plain: "Each shuffler peels one layer, shuffles and posts. The realm checks every turn.", chain: "3 turns, each checked for count and size" },
     { name: "5. Check", plain: "Each phone confirms its own ticket made it into the circle, or calls the draw off.", chain: d.phase === "Voided" ? "this draw was voided" : "no void on chain, so every phone passed" },
@@ -119,9 +119,9 @@ async function ReplayView({ id }: { id: number }) {
       </Card>
 
       <Card>
-        <h2 className="text-lg font-semibold">Draw #{draw.id}: one seat&apos;s slip stays private</h2>
+        <h2 className="text-lg font-semibold">One seat&apos;s slip stays hidden here</h2>
         <p className="mt-1 text-sm text-text-2">
-          Seat: <strong className="text-text">{seat}</strong>, an ordinary member (not the organiser, not a shuffler). This replay cannot show a name, because the key to each slip lives only on that phone.
+          Seat: <strong className="text-text">{seat}</strong>, an ordinary member (not the organiser, not a shuffler). This page cannot show their giftee, because the key to each slip lives only on that phone.
         </p>
         <div className="mt-3 rounded-2xl border border-border-subtle bg-surface-2 p-4 text-center">
           <p className="text-sm font-medium text-text-2">What {seat}&apos;s phone showed, hidden here</p>
@@ -138,7 +138,7 @@ async function ReplayView({ id }: { id: number }) {
       </Card>
 
       <Card>
-        <h2 className="mb-3 text-lg font-semibold">The phases</h2>
+        <h2 className="mb-3 text-lg font-semibold">How the draw ran, phase by phase</h2>
         <Replay phases={phasesFor(draw)} />
       </Card>
       <Links id={draw.id} />
@@ -149,8 +149,8 @@ async function ReplayView({ id }: { id: number }) {
 function Links({ id }: { id: number }) {
   return (
     <Card>
-      <h2 className="text-lg font-semibold">Check it yourself</h2>
-      <p className="mt-1 text-sm text-text-2">The same draw on the chain&apos;s own page. No login.</p>
+      <h2 className="text-lg font-semibold">Check it yourself. No login.</h2>
+      <p className="mt-1 text-sm text-text-2">The same draw on the chain&apos;s own page.</p>
       <div className="mt-3 flex flex-col gap-2">
         <LinkButton href={gnowebDraw(id)} external>
           Draw #{id} on gnoweb
@@ -223,7 +223,7 @@ async function RigView() {
         ))}
       </ol>
       <Card>
-        <h2 className="text-lg font-semibold">What this shows</h2>
+        <h2 className="text-lg font-semibold">What this shows, and what it does not</h2>
         <p className="mt-1 text-sm">
           Urim detects tampering and cancels the draw for everyone. It cannot prove which phone cheated. {`Counter so far (read live from the realm): ${counterText(counter)}.`}
         </p>

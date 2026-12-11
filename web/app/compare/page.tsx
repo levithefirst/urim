@@ -20,8 +20,8 @@ export default function Compare() {
       <main className="flex min-w-0 flex-1 flex-col gap-4">
         <div>
           <p className="text-sm font-medium text-accent-text">Compare</p>
-          <h1 className="font-display text-4xl font-extrabold leading-[.95]">Same six names, two kinds of draw</h1>
-          <p className="mt-1 text-sm text-text-2">Left: what anyone can read when the draw comes from a public seed. Right: what the chain shows for Urim draw #1.</p>
+          <h1 className="font-display text-4xl font-extrabold leading-[.95]">Same six names. One draw leaks the pairs.</h1>
+          <p className="mt-1 text-sm text-text-2">Left: what anyone can read when a draw uses a public seed. Right: what the chain shows for Urim draw #1.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -66,7 +66,7 @@ export default function Compare() {
               .
             </li>
             <li>
-              <strong>Right is real.</strong> Draw #1 &quot;Office Crew&quot; finished on the Onyx testnet with these six names. Each name sits in a sealed slip that only the receiving phone can open, so the chain page has nothing to list.
+              <strong>Right is real.</strong> Draw #1 &quot;Office Crew&quot; finished on the Onyx testnet with these six names. Each name sits in a sealed slip that only the receiving phone can open, so the chain page has no pairs to list.
             </li>
           </ul>
         </Card>

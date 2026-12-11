@@ -52,7 +52,7 @@ export function CreateForm() {
           {(
             [
               ["live", "Everyone together now", "About 2 minutes, with everyone's phone open."],
-              ["async", "Over a few days", "Each step waits up to a day; we'll help you nudge people."],
+              ["async", "Over a few days", "Each step waits up to a day, and you can nudge slow people."],
             ] as const
           ).map(([v, title, sub]) => (
             <label key={v} className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${mode === v ? "border-accent bg-surface-2" : "border-border-subtle"}`}>

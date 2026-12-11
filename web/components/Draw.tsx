@@ -107,7 +107,7 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
   const joined = me >= 0;
   const isOrganiser = joined && st.organiser === ticket!.sign.pk;
   const link = `${config.origin}/d/${st.id}`;
-  const shareText = `Urim: Secret Santa for ${st.title}. ${st.people.length} joined. The organiser can't peek. Join here: ${link}`;
+  const shareText = `Secret Santa for ${st.title}. ${st.people.length} joined so far. Only you will see who you got. Join here: ${link}`;
 
   return (
     <main className="flex flex-1 flex-col gap-4" data-phase={st.phase}>
@@ -375,7 +375,7 @@ function Voided({ st, ticket, onRestarted }: { st: DrawState; ticket?: Ticket; o
         {voidHeading(st.reason)}
       </h2>
       <p className="mt-2">{plainReason(st.reason)}</p>
-      <p className="mt-2 text-sm text-text-2">Nobody learned who had whom. That's the point: tampering shows, and it cancels the draw for everyone.</p>
+      <p className="mt-2 text-sm text-text-2">Nobody learned who had whom. Tampering shows, and it calls the draw off for everyone.</p>
       <p className="mt-2 text-xs text-text-2">On chain: {st.reason}</p>
       <div className="mt-4">
         {st.next ? (
