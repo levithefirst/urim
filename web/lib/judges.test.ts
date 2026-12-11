@@ -16,6 +16,6 @@ test("the restart note says it cannot finish, then that it expired, from live da
 });
 
 test("the counter text follows the chain and falls back when it is unreadable", () => {
-  assert.equal(counterText({ completed: 2, people: 10, voided: 1 }), "2 draws completed, 10 people, 1 voided");
-  assert.equal(counterText(null), "2 draws completed, 10 people, 1 voided");
+  assert.equal(counterText({ completed: 3, people: 16, voided: 1 }), "3 draws completed, 16 people, 1 voided");
+  assert.equal(counterText(null), "3 draws completed, 16 people, 1 voided");
 });

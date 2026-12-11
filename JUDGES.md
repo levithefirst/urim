@@ -9,7 +9,7 @@ our own test runs.
 | 30 s | Tap **Draw #1 on gnoweb**, or open [the draw on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) | The chain's own page for the same draw: the same six names, phase, turns done, slot fingerprints. Names and checks only. It never says who gives to whom. |
 | 1 min | Open **https://urim-gno.vercel.app/judges?view=rig** | A cheat attempt refused, in four steps: a test phone cheated, a phone noticed, the draw was voided, one tap restarted it. |
 | 1 min | Open the [voided draw #2](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:2) and the [restart, draw #3](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:3) | #2 says Voided with the reason on chain. #3 is the fresh draw with the same six names. |
-| 1 min | Open [the realm page](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0) | The counter: 2 draws completed, 10 people, 1 voided. |
+| 1 min | Open [the realm page](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0) | The counter: 3 draws completed, 16 people, 1 voided. |
 | 1 min | Open **https://urim-gno.vercel.app/compare** | The same six names in two columns. A public-seed draw (anyone can read who gives to whom) next to Urim draw #1 (names, phases and checks only). |
 
 ## Try it yourself (2 minutes, optional)
@@ -48,10 +48,10 @@ scripts/demo-draw
 | `CHAIN_ID` | yes on Onyx | `onyx-1` (default `dev`) |
 | `URIM_REALM_PATH` | yes on Onyx | The realm path above (default is the local gnodev realm) |
 | `RELAY_ACCOUNTS` | no | How many accounts of the mnemonic to rotate through |
-| `DEMO_SEAT` | no | Which seat to publish: `Noa` (default), `Oli` or `Pia` |
+| `DEMO_SEAT` | no | Which seat to publish: `Noa` (default), `Oli`, `Pia`, `Quinn` or `Remi` |
 | `DEMO_OUT` | no | Output file (default `web/public/demo/judge-demo.json`) |
 
-It makes 4 fresh random testnet keys, runs the draw to reveal through the normal relay path, checks the result
+It makes 6 fresh random testnet keys (6 people, so exactly 3 shuffle and the organiser does not), runs the draw to reveal through the normal relay path, checks the result
 from chain state, and writes only the chosen seat's slot key and the draw number to the JSON file. Commit that
 file to publish the seat. Never reuse a real key: these keys are public and open one slip in one test draw.
 

@@ -2,16 +2,16 @@
   "note": "TESTNET ONLY. This key is published on purpose for the Judge Demo draw, so a judge can see what a phone sees. It opens one slip.",
   "chainId": "onyx-1",
   "realm": "gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0",
-  "draw": 4,
+  "draw": 6,
   "title": "Judge Demo",
   "seat": {
     "name": "Noa",
     "sign": {
-      "pk": "051a73402feb6142712855916bf36d998ea58ac85a31d20a42878db4d467fdd6"
+      "pk": "b7fa1aed8a8e2855ed7e1cfe05df6524219da451589ca3815cc1290b39cab9a9"
     },
     "slot": {
-      "pk": "7e68c0ccf1f6800f4946007dd47c697b0d859dd3676ca0a14393d985c032a374",
-      "sk": "ea61d76d93ebcef6f58733cc6ba12cce092721fba9c1e70ed9bd3a126540beb47e68c0ccf1f6800f4946007dd47c697b0d859dd3676ca0a14393d985c032a374"
+      "pk": "60da32eab2b346b41960bc01e54228d37da06bb1e017cf9bc6cc6f8d3b917715",
+      "sk": "fee61d20dd827e2fda49fbb7844452086c6920f3923738f25862efcc90bdeff260da32eab2b346b41960bc01e54228d37da06bb1e017cf9bc6cc6f8d3b917715"
     }
   }
 }
