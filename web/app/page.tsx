@@ -24,7 +24,7 @@ function PhoneFlow() {
           </ul>
         </div>
       </div>
-      <div className="glass lift float-chip absolute -left-40 top-6 hidden lg:block rounded-2xl border border-white/60 px-3 py-2 text-xs font-semibold text-text sm:block">
+      <div className="glass lift float-chip absolute -right-10 -top-5 hidden lg:block rounded-2xl border border-white/60 px-3 py-2 text-xs font-semibold text-text sm:block">
         3 shufflers · picked by the chain
       </div>
     </div>
