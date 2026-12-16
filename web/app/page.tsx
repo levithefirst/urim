@@ -48,7 +48,7 @@ export default function Home() {
               Share one link with your group. Everyone sees only who they&apos;re buying a gift for, and even the host can&apos;t peek. No app, wallet, or sign-up.
             </p>
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
-              <a href="#start" className="btn-primary press inline-flex min-h-12 w-full items-center justify-center rounded-full px-7 text-base font-semibold whitespace-nowrap text-on-accent sm:w-auto">Start my Secret Santa →</a>
+              <a href="#start" className="btn-primary press inline-flex min-h-12 w-full items-center justify-center rounded-full px-7 text-base font-semibold whitespace-nowrap text-on-accent sm:w-auto">Start my gift draw →</a>
               <Link href="/judges" className="press inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border-subtle bg-surface px-6 text-base font-semibold text-text lift sm:w-auto sm:whitespace-nowrap">Judges: see a finished draw in 10 seconds</Link>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="wide mt-16 flex flex-col items-center justify-between gap-2 border-t border-border-subtle pt-6 text-xs text-text-2 sm:flex-row">
-        <span>Runs on the Gno.land testnet. Built for the Gnome Tavern hackathon. An independent project, not made by Gno.land.</span>
+        <span>Urim is live on the Gno.land mainnet: <a className="underline" href="https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0">see the realm</a>. Built for the Gnome Tavern hackathon. An independent project, not made by Gno.land.</span>
         <span className="flex gap-4"><Link href="/judges" className="hover:text-text">For judges</Link><Link href="/compare" className="hover:text-text">Compare</Link></span>
       </footer>
     </>
