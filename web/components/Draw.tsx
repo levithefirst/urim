@@ -107,12 +107,12 @@ export function Draw({ id, config }: { id: number; config: PublicConfig }) {
   const joined = me >= 0;
   const isOrganiser = joined && st.organiser === ticket!.sign.pk;
   const link = `${config.origin}/d/${st.id}`;
-  const shareText = `Secret Santa for ${st.title}. ${st.people.length} joined so far. Only you will see who you got. Join here: ${link}`;
+  const shareText = `Gift exchange for ${st.title}. ${st.people.length} joined so far. Only you will see who you got. Join here: ${link}`;
 
   return (
     <main className="flex flex-1 flex-col gap-4" data-phase={st.phase}>
       <div>
-        <p className="text-sm font-medium text-accent-text">Secret Santa · draw #{st.id}</p>
+        <p className="text-sm font-medium text-accent-text">Gift exchange · draw #{st.id}</p>
         <h1 className="font-display text-4xl font-extrabold leading-tight">{st.title}</h1>
         <p className="mt-1 text-sm text-text-2">
           {[st.budget && `Budget ${st.budget}`, st.date && `Exchange ${st.date}`, st.live ? "Live draw" : "Over a few days"].filter(Boolean).join(" · ")}
@@ -341,7 +341,7 @@ function Progress({ st, me, working, live, link }: { st: DrawState; me: number; 
               <span className="text-sm">Waiting for {p.name} to open the link</span>
               <a
                 className="shrink-0 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-accent-text"
-                href={`https://wa.me/?text=${encodeURIComponent(`${p.name}, the Secret Santa draw is waiting for your phone. Open it here: ${link}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`${p.name}, the gift draw is waiting for your phone. Open it here: ${link}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

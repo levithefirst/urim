@@ -59,7 +59,7 @@ export default function Compare() {
               <strong>Left is our own illustration</strong>, not a rival&apos;s data. The seed is <code className="break-all">{SEED}</code>. Rerun a single-cycle shuffle on it and you get the same pairs. That is what &quot;public seed&quot; means.
             </li>
             <li>
-              Yule Circle, a Gno.land Secret Santa, uses a public seed and says so. Its README: &quot;The matching is <strong>not cryptographically secret</strong>.&quot; It calls this a known limit of a public chain.{" "}
+              Yule Circle, a Gno.land gift-exchange app, uses a public seed and says so. Its README: &quot;The matching is <strong>not cryptographically secret</strong>.&quot; It calls this a known limit of a public chain.{" "}
               <a className="text-accent-text underline underline-offset-4" href={YULE} target="_blank" rel="noopener noreferrer">
                 Read it
               </a>
