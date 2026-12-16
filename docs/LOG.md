@@ -54,7 +54,7 @@ Landed:
   holds the given variables, then the `@theme` block; light, dark via class / `data-theme` and
   `prefers-color-scheme`, with a `data-theme="light"` escape and an Auto/Light/Dark switch).
 - Create (title, budget, exchange date, live or async), share link with an OG card
-  ("Urim: Secret Santa for Office Crew. 6 joined. Nobody can peek."), join with keys in IndexedDB and a
+  ("Urim: Gift exchange for Office Crew. 6 joined. Nobody can peek."), join with keys in IndexedDB and a
   "this phone holds your ticket" note, QR / code backup and restore, live progress strip in plain words,
   automatic turns (`lib/engine.ts`), "Waiting for Ada to open the link" with a `wa.me` nudge, the folded-slip
   reveal (reduced-motion safe) with Hide and the "your phone checked" list, the voided state with one-tap

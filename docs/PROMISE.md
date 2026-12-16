@@ -5,9 +5,9 @@ change them all. Last checked 10 Dec 2026.
 
 ## The promise (one sentence)
 
-Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
+Draw names for a gift exchange online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 
-Short form for a headline: *Secret Santa the organiser can't peek at.*
+Short form for a headline: *A gift exchange the organiser can't peek at.*
 
 ## Built as
 

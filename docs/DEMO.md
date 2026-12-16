@@ -7,7 +7,7 @@ item was checked. Filming and the official video are Grok Bot's job (see `docs/H
   `e2e/tests/draw.spec.ts` (Pixel 7 profile): reveal 12.3 s after Draw on gnodev. GIF in the README
   (`docs/media/draw-6-phones.gif`, 360 px wide phones, light and dark).
 - [x] **A share link shows a correct OG preview card.** `/d/<id>` has `og:title`, `og:description` and
-  `og:image` in the initial `<head>`; the image route renders "Secret Santa for Office Crew / 6 joined.
+  `og:image` in the initial `<head>`; the image route renders "Gift exchange for Office Crew / 6 joined.
   The organiser can't peek." Check: `curl -s <app>/d/<id> | grep og:`.
 - [x] **Join, Draw, automatic shuffle turns, the reveal animation (and a reduced-motion path), and the
   "your phone checked" list all work without a wallet.** e2e runs with no wallet. The slip animation sits

@@ -18,7 +18,7 @@ I work from a phone. Use GitHub Codespaces (or a Railway Sandbox) with a `.devco
 
 Testnet only (Gno.land Onyx, chain id `onyx-1`). Throwaway keys come from environment / Codespaces / Vercel secrets that Grok Bot will set. Never commit a mnemonic, private key, or `.env` value. Put gitleaks in CI. Never name the project with a "Gno" prefix, and never suggest it is an official Gno.land product.
 
-Product, one sentence: "Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom."
+Product, one sentence: "Draw names for a gift exchange online so nobody, not even the organiser, can peek or rig who gets whom."
 
 Judging: technical quality 40% (correct, clear, idiomatic Gno that works as described; core devs will read it), user appeal 20%, creativity 20%, docs & demo 20%. Hard requirements for the eventual submission (you make the repo ready for them; you do not publish, film, or submit): a live testnet deployment link, a public repo (Grok Bot will open visibility on submit day — you must leave it private), a genuine realm or package, a README a stranger can follow, a demo video, and a short description. No mockups or undeployed-only code.
 
@@ -235,7 +235,7 @@ Work these in order. After every lettered step: commit on the default branch (re
 
 **C. Phone web app and relay.** Mobile-first, tokens only.
 
-1. *Create a draw:* title, budget note, exchange date. Produce a share link with a rich OG preview image, e.g. "Urim: Secret Santa for Office Crew. 6 joined. Nobody can peek."
+1. *Create a draw:* title, budget note, exchange date. Produce a share link with a rich OG preview image, e.g. "Urim: Gift exchange for Office Crew. 6 joined. Nobody can peek."
 2. *Join:* type your name and press Join. Keys are made and kept in IndexedDB. Show a "this phone holds your ticket; don't clear your browser" note, plus an export-as-QR backup.
 3. *Live draw screen:* who's here, the organiser's Draw button, then a progress strip in plain words ("Shuffling 1 of 3… Checking your ticket… Folding your name… Shuffling again…"). When it is this phone's turn, do it automatically. Show "Waiting for Ada to open the link" with a WhatsApp nudge button (prefilled share / `wa.me` link — no third-party messaging API).
 4. *Reveal:* a big folded-slip animation (respect `prefers-reduced-motion`) that opens to "You're buying for Tomás". Plus "Hide" and a "Is this right? Your phone checked: ✓ your ticket made it ✓ one slip for you ✓ nobody tampered".
@@ -329,4 +329,4 @@ Claude Code must not do the items below. Grok Bot (and Fluid, where a human has 
 6. **Logo.** Generate through ChatGPT, inspect, and export to `web/public/brand/` (Wed 9 Dec 2026, Africa/Lagos).
 7. **Demo video.** Shoot the official 2:00 video (Wed 16 Dec 2026, Africa/Lagos). Prefer real phones for the WhatsApp-join and table-draw shots (Fluid's Pixel + friends if possible); the rest can be recorded from the box desktop. Use the engineering checklist in `docs/DEMO.md` as the source of truth for what must be on screen.
 8. **X post and submission copy.** Draft the DoraHacks short description / BUIDL text and the X post (Griot can draft). Submit and post only after Fluid's explicit OK, on Thu 17 Dec 2026, 6 PM Africa/Lagos. Fluid signs in to DoraHacks if the account is his. Also open the GitHub repo from private to public only on that explicit submit-day OK — never earlier.
-9. **Real-user outreach.** Fluid picks 2 to 3 real groups (friends, an office, a family) for 13–16 Dec 2026, Africa/Lagos. Draft the WhatsApp invite for Fluid to send ("Doing Secret Santa this year? I made a link where nobody can peek, not even whoever sets it up. Takes a minute, works on any phone. Want to try it for ours?"). Collect usage numbers (draws completed, people, voided) and fill them into the README / submission once they exist. Claude Code must not message anyone.
+9. **Real-user outreach.** Fluid picks 2 to 3 real groups (friends, an office, a family) for 13–16 Dec 2026, Africa/Lagos. Draft the WhatsApp invite for Fluid to send ("Doing a gift exchange this year? I made a link where nobody can peek, not even whoever sets it up. Takes a minute, works on any phone. Want to try it for ours?"). Collect usage numbers (draws completed, people, voided) and fill them into the README / submission once they exist. Claude Code must not message anyone.

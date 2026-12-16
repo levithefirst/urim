@@ -1,6 +1,6 @@
 # Urim
 
-**Draw Secret Santa names online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.**
+**Draw names for a gift exchange online so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.**
 
 Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
@@ -17,10 +17,20 @@ draw runs on a Gno.land realm, which checks every move itself.
 ![Six phones run a draw: create, join, shuffle three times, check, fold, shuffle again, reveal. Each phone ends on a different name, in one circle.](docs/media/draw-6-phones.gif)
 
 *Six browser phones on a local gnodev chain, recorded from the real app (sped up).*
-Official demo video: coming soon
+[Watch the demo video](https://youtu.be/C5geimLsM1k)
 
 > Urim is an independent hackathon project for the Gno.land Gnome Tavern hackathon. It is not made or
-> endorsed by Gno.land. It runs on the **testnet** only.
+> endorsed by Gno.land. The code is live on the Gno.land mainnet. The web app and the draws shown here run on the Onyx testnet.
+
+## Live on mainnet
+
+| What | Path | Link |
+|---|---|---|
+| Realm | `gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0` | https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0 |
+| Shuffle package | `gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0` | https://gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
+| Rolecall | `gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0` | https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
+
+Mainnet draw: (link coming)
 
 ## Live links
 
@@ -58,7 +68,7 @@ Official demo video: coming soon
 | A shuffler who tampers with the hat is caught by a phone, and the draw is called off for everyone, in public. | Urim detects tampering. It can't prove who cheated. |
 | Nobody draws themselves. The names form one circle. | With 3 people there is only one possible circle, so each can work out the rest. Groups of 5+ get the full protection. |
 | The relay can't forge a move. The realm checks each person's own signature. | The relay can stall a draw by refusing or delaying calls. A stall ends in a public void, not a wrong result. |
-| Everything runs on a Gno.land realm you can read on gnoweb. | It runs on a testnet. The draws shown are our own test runs, not real users. |
+| Everything runs on a Gno.land realm you can read on gnoweb. | The app runs on a testnet. The draws shown are our own test runs, not real users. |
 
 **Who gets blamed.** If a mix turn is bad (wrong count or size, a duplicate), the realm voids the draw itself.
 The "Why" line on gnoweb names the turn (for example "Mix1 turn 2"), and the People list on gnoweb marks which

@@ -1,6 +1,6 @@
 # Urim draw protocol
 
-Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
+Urim draws names for a gift exchange so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 This page is the contract between the phones (`web/lib/protocol.ts`), the realm (`gno/r/urim`)
 and the reusable hat package (`gno/p/hat`). If the code and this page disagree, that is a bug.
 

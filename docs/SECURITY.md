@@ -2,7 +2,7 @@
 
 The short version of the promise, the Proof Line and the limits is in [`PROMISE.md`](PROMISE.md).
 
-Urim draws Secret Santa names so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
+Urim draws names for a gift exchange so nobody, not even the organiser, can peek or rig who gets whom, unless all 3 shufflers team up.
 This page says, in plain words, who can learn what, and where the limits are. The protocol itself is in
 `docs/PROTOCOL.md`. Urim runs on the Gno.land **testnet** only.
 
@@ -59,7 +59,7 @@ draw times out and can be restarted with the same people.
    draw out in public, it does not let them choose.
 6. **Small groups.** With 3 or 4 people everyone shuffles. With 3 people there is only one possible circle
    shape, so once you know who you are buying for you can work out every pairing. That is the nature of a
-   3-person Secret Santa, not a leak; groups of 5 or more get the full protection.
+   3-person gift exchange, not a leak; groups of 5 or more get the full protection.
 7. **The web app is trusted to run the protocol.** The phone code is open source and runs in the browser;
    a compromised build of the web app could misbehave on the phones that load it. People who already use
    Adena can call the realm directly instead.
