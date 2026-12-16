@@ -33,6 +33,15 @@ export default async function Judges({ searchParams }: Props) {
               : "A replay of our own test draw, read live from the Onyx testnet. Not a live draw."}
           </p>
         </div>
+        <Card>
+          <p className="font-semibold">Live on mainnet</p>
+          <p className="mt-1 text-sm text-text-2">The same code is deployed on the Gno.land mainnet. The draws below ran on the Onyx testnet.</p>
+          <ul className="mt-2 list-disc pl-5 text-sm">
+            <li><a className="text-accent-text underline underline-offset-4" href="https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0">The Urim realm</a></li>
+            <li><a className="text-accent-text underline underline-offset-4" href="https://gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0">The shuffle package</a></li>
+            <li><a className="text-accent-text underline underline-offset-4" href="https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0">Rolecall, a second app that reuses the shuffle</a></li>
+          </ul>
+        </Card>
         <nav aria-label="Judges views" className="grid grid-cols-2 gap-2">
           <LinkButton href="/judges" kind={rig ? "secondary" : "primary"}>
             Replay a draw
