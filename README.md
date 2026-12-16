@@ -30,7 +30,7 @@ draw runs on a Gno.land realm, which checks every move itself.
 | Shuffle package | `gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0` | https://gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Rolecall | `gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0` | https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 
-Mainnet draw: (link coming)
+Mainnet draw: https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 (6 people, 3 shufflers, every slip opened, 0 voided)
 
 ## Live links
 
