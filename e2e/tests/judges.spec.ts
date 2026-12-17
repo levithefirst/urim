@@ -43,7 +43,7 @@ for (const [label, viewport] of [
 
     test("/judges?view=rig tells the cheat story with gnoweb links", async ({ page }) => {
       await page.goto("/judges?view=rig");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("A cheat attempt, refused");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("We made a phone cheat. The draw was called off.");
       await expect(page.getByRole("list", { name: "Cheat attempt story" }).getByRole("listitem")).toHaveCount(4);
       const links = await page.locator('a[href*="/urim"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
       expect(links.length).toBeGreaterThanOrEqual(4);

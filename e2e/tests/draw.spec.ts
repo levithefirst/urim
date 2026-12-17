@@ -40,7 +40,13 @@ test("six friends draw names: one circle, nobody gets themselves, nothing leaks"
     await expect(f.page.getByTestId("receiver")).toHaveCount(1);
     await expect(f.page.getByTestId("receiver")).toHaveText(gives[f.name]);
     for (const body of f.bodies) {
-      expect(body).not.toMatch(/buying for/i);
+      // "buying for" on its own is fine: the homepage illustration shows a
+      // hidden slip labelled "You're buying for" with no name. A leak would put
+      // a participant's name right after it, in the page or in its RSC payload.
+      for (const m of body.matchAll(/buying for/gi)) {
+        const after = body.slice(m.index + m[0].length, m.index + m[0].length + 400);
+        for (const n of NAMES) expect(after, "buying for followed by " + n).not.toMatch(new RegExp("\\b" + n + "\\b"));
+      }
       for (const [g, r] of Object.entries(gives)) expect(body).not.toMatch(new RegExp(`\\b${g}\\W{1,8}${r}\\b`));
     }
   }

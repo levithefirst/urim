@@ -29,7 +29,7 @@ test("without a demo file /judges falls back and does not promise a name", async
   await page.route("**/demo/judge-demo.json", (r) => r.fulfill({ status: 404, contentType: "text/html", body: "not found" }));
   await page.goto(`/judges?draw=${await finishedDraw(page)}`);
   await expect(page.getByTestId("judges-result")).toBeVisible();
-  await expect(page.getByRole("heading", { name: /one seat's slip stays private/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /one seat's slip stays hidden here/i })).toBeVisible();
   await expect(page.getByTestId("judges-seat-name")).toHaveText("▇▇▇▇▇");
   await page.waitForTimeout(1500);
   await expect(page.getByTestId("demo-receiver")).toHaveCount(0);
