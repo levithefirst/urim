@@ -4,9 +4,9 @@
 
 Built as a Gno.land realm. No app, no wallet, no sign-up: send a link, and each phone shows its own one name.
 
-**Proof Line:** 3 draws completed · 16 people · 1 cheat caught · all on the Onyx testnet. These are our own test runs.
+**Proof Line:** The Onyx testnet counter reads 5 draws completed · 24 people · 3 voided. On mainnet, draw #1 ran with 6 people and 0 voided.
 
-**[See a finished draw in 10 seconds, no login](https://urim-gno.vercel.app/judges)** · [Verify it on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md)
+**[See a finished draw in 10 seconds, no login](https://urim-gno.vercel.app/judges)** · [Verify the mainnet draw on gnoweb](https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [5-minute verify path](JUDGES.md) · [BUIDL on DoraHacks](https://dorahacks.io/buidl/54220)
 
 Send a link to the group chat. Everyone opens it on their phone, types their name and taps Join. The
 organiser taps Draw. About two minutes later each phone shows one name: the person it is buying for. The
@@ -30,7 +30,7 @@ draw runs on a Gno.land realm, which checks every move itself.
 | Shuffle package | `gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0` | https://gno.land/p/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/hat/v0 |
 | Rolecall | `gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0` | https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 
-Mainnet draw: https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 (6 people, 3 shufflers, every slip opened, 0 voided)
+Mainnet draw: https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1 (6 people, 3 shufflers, every slip opened, 0 voided). The draw took 44 transactions, all successful, in blocks 2331684 to 2331728.
 
 ## Live links
 
@@ -46,7 +46,7 @@ Mainnet draw: https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v
 | Example realm `r/rolecall` (imports `p/hat`) | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0 |
 | Proof `p/hat` is reusable: `r/rolecall` game 1, revealed, 4 players | https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/rolecall/v0:1 |
 | Deploy tx hashes (Onyx, `onyx-1`) | `p/hat 3058ccca6250929943f17c0165e287ac7b6ce48133fafb4639e9ec25b90090e2` · `r/urim c93ee6432d68ccfa23062bd8e4677278606e637a27b9caedb903b753ac5428ae` · `r/rolecall 134b9bb586c9c379afd0bba3a11deda36fc89086f33075accb2897fdbcdff1ed` |
-| Usage so far (from the realm's counter) | 3 draws completed · 16 people · 1 voided. All our own test runs. |
+| Usage so far (from the realm's counter) | 5 draws completed · 24 people · 3 voided, on the Onyx testnet. |
 
 ## Why you can trust it
 
@@ -68,7 +68,7 @@ Mainnet draw: https://gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v
 | A shuffler who tampers with the hat is caught by a phone, and the draw is called off for everyone, in public. | Urim detects tampering. It can't prove who cheated. |
 | Nobody draws themselves. The names form one circle. | With 3 people there is only one possible circle, so each can work out the rest. Groups of 5+ get the full protection. |
 | The relay can't forge a move. The realm checks each person's own signature. | The relay can stall a draw by refusing or delaying calls. A stall ends in a public void, not a wrong result. |
-| Everything runs on a Gno.land realm you can read on gnoweb. | The app runs on a testnet. The draws shown are our own test runs, not real users. |
+| Everything runs on a Gno.land realm you can read on gnoweb. | The app runs on the Onyx testnet. The replay on /judges is our own test draw. The same code is also deployed on mainnet, where draw #1 ran. |
 
 **Who gets blamed.** If a mix turn is bad (wrong count or size, a duplicate), the realm voids the draw itself.
 The "Why" line on gnoweb names the turn (for example "Mix1 turn 2"), and the People list on gnoweb marks which
@@ -130,7 +130,7 @@ As of 10 Dec 2026, from each tool's own pages. Check them yourself.
 |---|---|---|
 | DrawNames | The organiser: Manage settings, then "View drawn names". | [DrawNames help](https://www.drawnames.com/help) |
 | Elfster | The organiser and any assistant: "Show All Draws". | [Elfster help](https://help.elfster.com/en/articles/11500522-how-do-i-see-who-someone-or-everyone-drew) |
-| Secret Santa Organizer | It says the organiser can't see assignments after the emails are sent. The service itself makes the draw and sends the emails, so it holds the pairs. | [its Office Secret Santa page](https://www.secretsantaorganizer.com/en/office-secret-santa) |
+| secretsantaorganizer.com | It says the organiser can't see assignments after the emails are sent. The service itself makes the draw and sends the emails, so it holds the pairs. | [its office gift exchange page](https://www.secretsantaorganizer.com/en/office-secret-santa) |
 | Yule Circle (Gno.land) | Anyone who reads the chain or the public seed. Its README: "The matching is not cryptographically secret." | [Yule Circle README](https://github.com/elpinyeknom/yule-circle) |
 | **Urim** | **Nobody, unless all 3 shufflers team up.** Each phone opens only its own slip. | [Draw #1 on gnoweb](https://onyx.testnets.gno.land/r/g1efejv30mcyz2tglm36263ha83ttv4zfu0gnnq0/urim/v0:1) · [/compare](https://urim-gno.vercel.app/compare) |
 
